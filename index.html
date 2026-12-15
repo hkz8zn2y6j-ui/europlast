@@ -126,3 +126,54 @@ select,input[type="text"],input[type="tel"]{width:100%;padding:10px 12px;border:
 <p class="section-sub">Изготавливаем по индивидуальным замерам в Благовещенске и Амурской области</p>
 <div class="gallery-grid">
 <div class="photo-card"><div class="photo-box"><img src="photo1.jpg" alt="Окна GEALAN Skyline 72"></div><div class="photo-caption"><strong>Тёплые окна GEALAN Skyline 72</strong><span>Пятикамерный профиль для амурских зим</span></div></div>
+<div class="photo-card"><div class="photo-box"><img src="photo2.jpg" alt="Ламинация окон"></div><div class="photo-caption"><strong>Ламинация под дерево и антрацит</strong><span>Для коттеджей и современных интерьеров</span></div></div>
+<div class="photo-card"><div class="photo-box"><img src="photo3.jpg" alt="Балконы Provedal"></div><div class="photo-caption"><strong>Раздвижные балконы Provedal</strong><span>Лёгкий алюминиевый профиль</span></div></div>
+<div class="photo-card"><div class="photo-box"><img src="photo4.jpg" alt="Входные двери ПВХ"></div><div class="photo-caption"><strong>Входные двери и балконные блоки</strong><span>Усиленное армирование и надёжная фурнитура</span></div></div>
+</div>
+</section>
+<footer class="footer">
+© 2026 ЕвроПласт — Амурская область, г. Благовещенск, ул. Новотроицкое шоссе, 29/4<br>
+Телефон: <a href="tel:+79248410597" style="color:var(--accent);text-decoration:none;font-weight:600">8 (924) 841-05-97</a>
+</footer>
+</div>
+<script>
+const state={type:'win1',typeName:'1-створчатое окно',width:1300,height:1400,color:'#ffffff',colorName:'Белый классический'};
+const typeNames={win1:'1-створчатое окно',win2:'2-створчатое окно',win3:'3-створчатое окно',balcony:'Балконный блок',door:'Входная дверь ПВХ',provedal:'Раздвижной балкон Provedal'};
+const wR=document.getElementById('widthRange'),hR=document.getElementById('heightRange'),pS=document.getElementById('profileSelect');
+function renderSVG(){
+const w=180,h=190,f=state.color,g='#bae6fd';let inn='';
+if(state.type==='win1'||state.type==='door'){inn='<rect x="12" y="12" width="'+(w-24)+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/>';}
+else if(state.type==='win2'||state.type==='balcony'){const m=w/2;inn='<rect x="12" y="12" width="'+(m-16)+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/><rect x="'+(m+4)+'" y="12" width="'+(m-16)+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/>';}
+else{const t=(w-32)/3;inn='<rect x="12" y="12" width="'+t+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/><rect x="'+(16+t)+'" y="12" width="'+t+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/><rect x="'+(20+t*2)+'" y="12" width="'+t+'" height="'+(h-24)+'" fill="'+g+'" stroke="#64748b" stroke-width="2"/>';}
+document.getElementById('svgPreview').innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="4" fill="'+f+'" stroke="#334155" stroke-width="3"/>'+inn+'</svg>';
+}
+function updateUI(){
+document.getElementById('widthVal').textContent=state.width+' мм';
+document.getElementById('heightVal').textContent=state.height+' мм';
+document.getElementById('dimReadout').textContent=state.width+' × '+state.height+' мм';
+const opts=new Array();
+if(document.getElementById('optSill').checked)opts.push('подоконник');
+if(document.getElementById('optEbb').checked)opts.push('водоотлив');
+if(document.getElementById('optSlopes').checked)opts.push('откосы');
+if(document.getElementById('optNet').checked)opts.push('москитная сетка');
+if(document.getElementById('optMount').checked)opts.push('монтаж');
+document.getElementById('specSummary').innerHTML='<b>Конструкция:</b> '+state.typeName+'<br><b>Профиль:</b> '+pS.value+'<br><b>Цвет:</b> '+state.colorName+'<br><b>Опции:</b> '+(opts.length?opts.join(', '):'без доп. опций');
+renderSVG();
+}
+document.querySelectorAll('.type-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.type=b.dataset.type;state.typeName=typeNames[state.type];updateUI();}));
+document.querySelectorAll('.color-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.color=b.dataset.color;state.colorName=b.dataset.name;updateUI();}));
+wR.addEventListener('input',e=>{state.width=e.target.value;updateUI();});
+hR.addEventListener('input',e=>{state.height=e.target.value;updateUI();});
+pS.addEventListener('change',updateUI);
+document.querySelectorAll('.checkboxes input').forEach(c=>c.addEventListener('change',updateUI));
+document.getElementById('sendMaxBtn').addEventListener('click',()=>{
+const n=document.getElementById('clientName').value.trim()||'Не указано',p=document.getElementById('clientPhone').value.trim()||'Не указан';
+const txt='Заявка ЕвроПласт:\nКонструкция: '+state.typeName+'\nРазмеры: '+state.width+'x'+state.height+' мм\nПрофиль: '+pS.value+'\nЦвет: '+state.colorName+'\nИмя: '+n+'\nТелефон: '+p;
+if(navigator.clipboard)navigator.clipboard.writeText(txt);
+document.getElementById('statusMsg').style.display='block';
+window.open('https://max.ru');
+});
+updateUI();
+</script>
+</body>
+</html>
