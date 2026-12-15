@@ -15,7 +15,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .logo-badge{background:var(--accent);color:#fff;font-weight:800;padding:8px 12px;border-radius:10px;font-size:16px}
 .logo-text strong{display:block;font-size:17px}
 .logo-text span{font-size:13px;color:var(--muted)}
-.top-contacts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-contacts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .phone-link{font-weight:700;color:var(--text);text-decoration:none;font-size:16px}
 .hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;padding:36px 28px;border-radius:18px;margin-bottom:28px;text-align:center}
 .hero h1{font-size:26px;line-height:1.25;margin-bottom:12px}
@@ -43,21 +43,28 @@ select,input[type="text"],input[type="tel"]{width:100%;padding:11px 14px;border:
 .swatch{width:22px;height:22px;border-radius:50%;border:1px solid #94a3b8;flex-shrink:0}
 .checkboxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chk-label{display:flex;align-items:center;gap:8px;font-size:13.5px;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.photo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#f8fafc}
+.photo-box{height:200px;background:#e2e8f0;overflow:hidden}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-caption{padding:12px 14px}
+.photo-caption strong{display:block;font-size:14.5px;margin-bottom:2px}
+.photo-caption span{font-size:13px;color:var(--muted)}
 .order-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .btn{display:block;width:100%;text-align:center;padding:14px 20px;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
 .btn-max{background:var(--max);color:#fff}
 .btn-max:hover{background:var(--max-h)}
 .btn-outline{background:#fff;color:var(--text);border:1px solid #cbd5e1;padding:10px 16px;width:auto;font-size:14px}
 .status-msg{display:none;margin-top:12px;padding:10px 12px;background:#dcfce7;color:#166534;border-radius:8px;font-size:13px;text-align:center}
-.footer{text-align:center;font-size:13px;color:var(--muted)}
-@media(max-width:760px){.builder-grid,.order-row,.checkboxes,.color-selector{grid-template-columns:1fr}.preview-box{position:static}}
+.footer{text-align:center;font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:760px){.builder-grid,.gallery-grid,.order-row,.checkboxes,.color-selector{grid-template-columns:1fr}.preview-box{position:static}}
 </style>
 </head>
 <body>
 <div class="container">
 <header class="topbar">
-<div class="logo-area"><div class="logo-badge">ЕП</div><div class="logo-text"><strong>ЕвроПласт</strong><span>Благовещенск и Амурская область</span></div></div>
-<div class="top-contacts"><a href="tel:+79000000000" class="phone-link">+7 (900) 000-00-00</a><a href="#builder" class="btn btn-outline">Собрать окно</a></div>
+<div class="logo-area"><div class="logo-badge">ЕП</div><div class="logo-text"><strong>ЕвроПласт</strong><span>г. Благовещенск, Новотроицкое шоссе, 29/4</span></div></div>
+<div class="top-contacts"><a href="tel:+79248410597" class="phone-link">8 (924) 841-05-97</a><a href="#builder" class="btn btn-outline">Собрать окно</a></div>
 </header>
 <section class="hero">
 <h1>Пластиковые окна GEALAN, входные двери и остекление балконов</h1>
@@ -115,9 +122,3 @@ select,input[type="text"],input[type="tel"]{width:100%;padding:11px 14px;border:
 </div>
 </div>
 </div>
-</section>
-<footer class="footer">© 2026 ЕвроПласт Благовещенск — Производство и монтаж окон ПВХ и алюминиевых конструкций</footer>
-</div>
-<script>
-const state={type:'win1',typeName:'1-створчатое окно',width:1300,height:1400,color:'#ffffff',colorName:'Белый классический'};
-const typeNames={win1:'1-створчатое окно',win2:'2-створчатое окно',win3:'3-створчатое окно',balcony:'Балконный блок',door:'Входная дверь ПВХ',provedal:'Раздвижной балкон Provedal'};
