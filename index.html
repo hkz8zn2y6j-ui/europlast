@@ -1029,4 +1029,806 @@
         <div class="section-head">
           <div class="eyebrow">Продукция</div>
           <h2>Что мы производим и устанавливаем</h2>
-          <p>Окна, двери и раздвижные конструкции для квартир, дом
+          <p>Окна, двери и раздвижные конструкции для квартир, домов и коммерческих объектов.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image"></div>
+            <div class="product-body">
+              <h3>Окна Gealan 60</h3>
+              <ul>
+                <li>Монтажная глубина 60 мм</li>
+                <li>2-камерный стеклопакет</li>
+                <li>Тёплый и тихий профиль</li>
+              </ul>
+              <div class="price">от <strong>8 900 ₽/м²</strong></div>
+              <a href="#constructor" class="btn btn-small">Собрать</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image"></div>
+            <div class="product-body">
+              <h3>Окна Gealan 72</h3>
+              <ul>
+                <li>Монтажная глубина 72 мм</li>
+                <li>3-камерный энергосберегающий стеклопакет</li>
+                <li>Максимальная тепло- и шумоизоляция</li>
+              </ul>
+              <div class="price">от <strong>11 200 ₽/м²</strong></div>
+              <a href="#constructor" class="btn btn-small">Собрать</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image door"></div>
+            <div class="product-body">
+              <h3>Входные двери</h3>
+              <ul>
+                <li>Одностворчатые</li>
+                <li>Штюльповые (со стеклом)</li>
+                <li>С любой фурнитурой</li>
+              </ul>
+              <div class="price">от <strong>22 000 ₽</strong></div>
+              <a href="#calculator" class="btn btn-small">Рассчитать</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image sliding"></div>
+            <div class="product-body">
+              <h3>Раздвижные алюминиевые конструкции</h3>
+              <ul>
+                <li>Балконы и лоджии</li>
+                <li>Террасы и входные группы</li>
+                <li>Тёплое и холодное остекление</li>
+              </ul>
+              <div class="price">от <strong>13 500 ₽/м²</strong></div>
+              <a href="#calculator" class="btn btn-small">Рассчитать</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONSTRUCTOR ===== -->
+    <section class="section constructor" id="constructor">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Конструктор окон</div>
+          <h2>Соберите окно за 30 секунд</h2>
+          <p>Выберите количество створок, тип открывания, профиль и размеры — цена пересчитается автоматически. Наведите курсор на створку, чтобы увидеть направление открывания.</p>
+        </div>
+
+        <div class="constructor-layout">
+          <div class="constructor-panel">
+            <h3>1. Количество створок</h3>
+            <div class="type-switcher" id="typeSwitcher">
+              <button type="button" class="type-btn active" data-type="1">
+                Одностворчатое
+                <small>1 створка</small>
+              </button>
+              <button type="button" class="type-btn" data-type="2">
+                Двухстворчатое
+                <small>2 створки</small>
+              </button>
+              <button type="button" class="type-btn" data-type="3">
+                Трёхстворчатое
+                <small>3 створки</small>
+              </button>
+            </div>
+
+            <h3>2. Тип открывания створок</h3>
+            <div class="sash-config" id="sashConfig"></div>
+
+            <h3>3. Параметры</h3>
+            <div class="constructor-fields">
+              <div class="field">
+                <label for="cProfile">Профиль</label>
+                <select id="cProfile">
+                  <option value="60">Gealan 60 — 8 900 ₽/м²</option>
+                  <option value="72" selected>Gealan 72 — 11 200 ₽/м²</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cGlass">Стеклопакет</label>
+                <select id="cGlass">
+                  <option value="0">Стандартный</option>
+                  <option value="1500">Энергосберегающий +1 500 ₽/м²</option>
+                  <option value="2500">Мультифункциональный +2 500 ₽/м²</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cWidth">Ширина, м</label>
+                <input id="cWidth" type="number" min="0.6" max="6" step="0.1" value="1.4" />
+              </div>
+              <div class="field">
+                <label for="cHeight">Высота, м</label>
+                <input id="cHeight" type="number" min="0.6" max="3" step="0.1" value="1.4" />
+              </div>
+              <label class="checkbox-row" style="grid-column: 1 / -1;">
+                <input type="checkbox" id="cInstall" checked />
+                Монтаж — 3 500 ₽
+              </label>
+            </div>
+
+            <div class="constructor-total">
+              <div>
+                <small>Предварительная стоимость</small>
+                <strong id="constructorPrice">0 ₽</strong>
+                <small id="constructorDetails"></small>
+              </div>
+              <a href="#contact" class="btn">Отправить в MAX</a>
+            </div>
+          </div>
+
+          <div class="constructor-panel">
+            <h3>Предпросмотр</h3>
+            <div class="constructor-preview">
+              <svg class="window-svg" id="windowSvg" viewBox="0 0 400 300"
+                   xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e8f6ff"/>
+                    <stop offset="50%" stop-color="#b5e0fb"/>
+                    <stop offset="100%" stop-color="#d9f0ff"/>
+                  </linearGradient>
+                </defs>
+                <rect class="frame-outer" x="15" y="15" width="370" height="270" rx="8"/>
+                <g id="svgPanes"></g>
+              </svg>
+            </div>
+            <p class="preview-hint">
+              💡 Наведите курсор на створку — она покажет направление открывания.<br>
+              Оранжевые пунктирные линии — стандартные обозначения открывания по ГОСТ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Фото Gealan</div>
+          <h2>Реальные окна Gealan 60 и 72</h2>
+          <p>Примеры готовых конструкций. Внешний вид зависит от профиля, ламинации и фурнитуры.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-60-1.jpg" alt="Окно Gealan 60" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/dff2ff/0b1f3a?text=Gealan+60'" />
+            <figcaption>Gealan 60 <span>Компактный профиль для квартир и новостроек</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-72-1.jpg" alt="Окно Gealan 72" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/e8f8ff/0b1f3a?text=Gealan+72'" />
+            <figcaption>Gealan 72 <span>Энергоэффективный профиль для домов и панорам</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-60-2.jpg" alt="Окно Gealan 60 одностворчатое" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/cfe9fb/0b1f3a?text=Gealan+60+1'" />
+            <figcaption>Gealan 60, одностворчатое <span>1250 × 1250 мм, 3 камеры</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-72-2.jpg" alt="Двухстворчатое окно Gealan 72" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/e6fbf2/0b1f3a?text=Gealan+72+2'" />
+            <figcaption>Gealan 72, двухстворчатое <span>1250 × 1250 мм, 5 камер</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-72-3.jpg" alt="Окно Gealan 72 трёхстворчатое" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/f3e6d6/0b1f3a?text=Gealan+72+3'" />
+            <figcaption>Gealan 72, трёхсекционное <span>1860 × 1250 мм, правая створка</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/gallery/gealan-72-fixed.jpg" alt="Глухое окно Gealan 72" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x400/e3f7ef/0b1f3a?text=Gealan+72+Fixed'" />
+            <figcaption>Gealan 72, глухое с разделителями <span>2200 × 950 мм, панорамное</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALCULATOR ===== -->
+    <section class="section calculator" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Калькулятор</div>
+          <h2>Рассчитайте стоимость</h2>
+          <p>Для окон и дверей. Точная цена — после бесплатного замера.</p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-form" id="calcForm">
+            <div class="field">
+              <label for="productType">Тип продукции</label>
+              <select id="productType">
+                <option value="window-60">Окно Gealan 60 — 8 900 ₽/м²</option>
+                <option value="window-72" selected>Окно Gealan 72 — 11 200 ₽/м²</option>
+                <option value="door-single">Дверь одностворчатая — 22 000 ₽</option>
+                <option value="door-stulp">Дверь штюльповая — 28 000 ₽</option>
+                <option value="sliding">Раздвижная алюминиевая — 13 500 ₽/м²</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="glassType">Стеклопакет</label>
+              <select id="glassType">
+                <option value="0">Стандартный</option>
+                <option value="1500">Энергосберегающий +1 500 ₽/м²</option>
+                <option value="2500">Мультифункциональный +2 500 ₽/м²</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="width">Ширина, м</label>
+              <input id="width" type="number" min="0.5" max="6" step="0.1" value="1.4" />
+            </div>
+            <div class="field">
+              <label for="height">Высота, м</label>
+              <input id="height" type="number" min="0.5" max="4" step="0.1" value="1.4" />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="install" checked />
+              Добавить монтаж — 3 500 ₽
+            </label>
+          </form>
+
+          <div class="calc-result">
+            <div>
+              <h3>Предварительная стоимость</h3>
+              <div class="result-price" id="resultPrice">0 ₽</div>
+              <p id="resultDetails">Укажите параметры</p>
+            </div>
+            <a href="#contact" class="btn">Получить точный расчёт</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPLECTATION ===== -->
+    <section class="section complectation" id="complectation">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Комплектация</div>
+          <h2>Полный комплект для монтажа</h2>
+          <p>Подберём и поставим всё необходимое — не придётся ничего докупать отдельно.</p>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card"><span class="comp-icon">🪟</span><h4>Подоконники</h4></div>
+          <div class="comp-card"><span class="comp-icon">💧</span><h4>Отливы</h4></div>
+          <div class="comp-card"><span class="comp-icon">🧴</span><h4>Монтажная пена</h4></div>
+          <div class="comp-card"><span class="comp-icon">🔩</span><h4>Анкерные пластины</h4></div>
+          <div class="comp-card"><span class="comp-icon">📐</span><h4>Обналичник</h4></div>
+          <div class="comp-card"><span class="comp-icon">🧱</span><h4>Стартовый профиль</h4></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Отзывы</div>
+          <h2>Что говорят клиенты</h2>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Замерили быстро, установили окна Gealan 72 аккуратно. Дома стало заметно теплее и тише.</p>
+            <div class="review-author">
+              <div class="avatar">А</div>
+              <div><strong>Анна</strong><span>Благовещенск</span></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Заказывали раздвижное остекление балкона и подоконники. Всё сделали в срок.</p>
+            <div class="review-author">
+              <div class="avatar">И</div>
+              <div><strong>Игорь</strong><span>Благовещенск</span></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Установили входную штюльповую дверь. Менеджер помог выбрать фурнитуру.</p>
+            <div class="review-author">
+              <div class="avatar">М</div>
+              <div><strong>Мария</strong><span>Благовещенск</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Контакты</div>
+          <h2>Запишитесь на бесплатный замер</h2>
+          <p>Оставьте заявку — она уйдёт менеджеру в MAX. Или позвоните напрямую.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon">📞</div>
+              <span><a href="tel:+79248410597">8 924 841-05-97</a></span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">📍</div>
+              <span>г. Благовещенск, ул. Новотроицкое Шоссе, 29/4</span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">🕒</div>
+              <span>Ежедневно 9:00–19:00</span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">💬</div>
+              <span>Заявки принимаются в мессенджере MAX</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input id="name" type="text" placeholder="Иван" required />
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+          </div>
+          <div class="field full">
+            <label for="service">Что вас интересует?</label>
+            <select id="service">
+              <option>Окна Gealan 60</option>
+              <option selected>Окна Gealan 72</option>
+              <option>Входная одностворчатая дверь</option>
+              <option>Входная штюльповая дверь</option>
+              <option>Раздвижные алюминиевые конструкции</option>
+              <option>Подоконники, отливы, комплектация</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Комментарий</label>
+            <textarea id="message" rows="4" placeholder="Например: нужно 3 окна Gealan 72, балкон"></textarea>
+          </div>
+
+          <button class="btn" type="submit">Отправить заявку в MAX</button>
+          <div class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</div>
+
+          <div class="success-message" id="successMessage">
+            Спасибо! Заявка отправлена менеджеру в MAX. Мы свяжемся с вами.
+          </div>
+          <div class="error-message" id="errorMessage">
+            Не удалось отправить заявку. Попробуйте позвонить: 8 924 841-05-97.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo" aria-label="ЕвроПласт — главная">
+        <svg class="logo-svg" viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="lgGreenF" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A6DD52"/>
+              <stop offset="100%" stop-color="#5AA81F"/>
+            </linearGradient>
+          </defs>
+          <path d="M 235 22 Q 322 28 315 95 Q 290 58 235 48 Z"
+                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 200 158 Q 113 152 120 85 Q 145 122 200 132 Z"
+                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="215" cy="90" r="54" fill="#FFFFFF"/>
+          <rect x="176" y="51" width="78" height="78" rx="2" fill="#E8F4FC" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="215" y1="51" x2="215" y2="129" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="176" y1="90" x2="254" y2="90" stroke="#1B4F9C" stroke-width="3"/>
+          <text x="6" y="86" font-family="'Arial Narrow', Arial, sans-serif"
+                font-size="56" font-weight="900" font-style="italic"
+                fill="#FFFFFF" letter-spacing="-2">Евро</text>
+          <text x="272" y="164" font-family="'Arial Narrow', Arial, sans-serif"
+                font-size="56" font-weight="900" font-style="italic"
+                fill="#FFFFFF" letter-spacing="-2">Пласт</text>
+        </svg>
+      </a>
+      <p>© 2025 ЕвроПласт · г. Благовещенск, ул. Новотроицкое Шоссе, 29/4 · 8 924 841-05-97</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       MAX BOT — ВСТАВЬТЕ СВОИ ЗНАЧЕНИЯ
+       ============================================================ */
+    const MAX_BOT_TOKEN = 'ВСТАВЬТЕ_ТОКЕН_БОТА_MAX';
+    const MAX_CHAT_ID = 'ВСТАВЬТЕ_CHAT_ID';
+    const MAX_API_URL = 'https://platform-api2.max.ru/messages';
+
+    /* ============================================================
+       МОБИЛЬНОЕ МЕНЮ
+       ============================================================ */
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      burger.textContent = nav.classList.contains('open') ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        burger.textContent = '☰';
+      });
+    });
+
+    /* ============================================================
+       КОНСТРУКТОР ОКОН
+       ============================================================ */
+    const typeButtons = document.querySelectorAll('.type-btn');
+    const cProfile = document.getElementById('cProfile');
+    const cGlass = document.getElementById('cGlass');
+    const cWidth = document.getElementById('cWidth');
+    const cHeight = document.getElementById('cHeight');
+    const cInstall = document.getElementById('cInstall');
+    const constructorPrice = document.getElementById('constructorPrice');
+    const constructorDetails = document.getElementById('constructorDetails');
+    const svgPanes = document.getElementById('svgPanes');
+
+    // Состояние створок (индексируется по номеру створки)
+    let sashCount = 1;
+    let sashTypes = ['tilt-turn'];   // 'tilt-turn' | 'turn' | 'tilt' | 'fixed'
+    let sashHinges = ['left'];       // 'left' | 'right'
+
+    const SASH_FRACTIONS = {
+      1: [1.0],
+      2: [0.5, 0.5],
+      3: [0.28, 0.44, 0.28]
+    };
+
+    const TYPE_LABELS = {
+      'tilt-turn': 'Поворотно-откидная',
+      'turn': 'Поворотная',
+      'tilt': 'Фрамужная',
+      'fixed': 'Глухая'
+    };
+
+    const formatPrice = (value) =>
+      new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₽';
+
+    /* -------- Конфигурация створок -------- */
+    function getSashConfigs(count) {
+      const fracs = SASH_FRACTIONS[count];
+      const configs = [];
+      for (let i = 0; i < count; i++) {
+        configs.push({
+          type: sashTypes[i] || 'tilt-turn',
+          hinge: sashHinges[i] || (i === 0 ? 'left' : 'right'),
+          fraction: fracs[i]
+        });
+      }
+      return configs;
+    }
+
+    /* -------- Отрисовка SVG -------- */
+    function drawWindow() {
+      svgPanes.innerHTML = '';
+
+      const innerX = 30, innerY = 30, innerW = 340, innerH = 240;
+      const configs = getSashConfigs(sashCount);
+
+      // Сначала посчитаем координаты всех створок
+      const sashRects = [];
+      let cursorX = innerX;
+      configs.forEach((cfg, i) => {
+        const w = innerW * cfg.fraction;
+        sashRects.push({ x: cursorX, y: innerY, w: w, h: innerH });
+        cursorX += w;
+      });
+
+      // Отрисуем каждую створку
+      configs.forEach((cfg, i) => {
+        const r = sashRects[i];
+        const isFixed = cfg.type === 'fixed';
+        const hinge = cfg.hinge;
+
+        // Классы обёртки
+        const classes = ['sash-wrapper', 'type-' + cfg.type];
+        if (isFixed) classes.push('fixed');
+        classes.push('hinge-' + hinge);
+
+        let g = `<g class="${classes.join(' ')}" data-sash="${i}">`;
+
+        // Тело створки (анимируемая группа)
+        g += `<g class="sash-body">`;
+        // Рамка створки
+        g += `<rect class="sash-frame" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="2"/>`;
+        // Стекло
+        const gp = 10;
+        g += `<rect class="sash-glass" x="${r.x + gp}" y="${r.y + gp}"
+                     width="${r.w - gp*2}" height="${r.h - gp*2}" rx="2"/>`;
+
+        // Ручка — только у открывающихся створок
+        if (!isFixed) {
+          const hw = 7, hh = 22;
+          const hy = r.y + r.h/2 - hh/2;
+          const hx = hinge === 'left'
+            ? r.x + r.w - 16    // ручка справа
+            : r.x + 9;          // ручка слева
+          g += `<rect class="sash-handle" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="2"/>`;
+        }
+        g += `</g>`; // /sash-body
+
+        // Символы открывания (не анимируются)
+        if (!isFixed) {
+          const cx = r.x + r.w / 2;
+          const cy = r.y + r.h / 2;
+
+          // Поворотная V (направление открывания)
+          if (cfg.type === 'turn' || cfg.type === 'tilt-turn') {
+            if (hinge === 'left') {
+              // Петли слева → открывается вправо (V вершиной вправо)
+              g += `<path class="opening-symbol" pointer-events="none"
+                           d="M ${r.x} ${r.y} L ${r.x + r.w} ${cy} L ${r.x} ${r.y + r.h}"/>`;
+            } else {
+              // Петли справа → открывается влево
+              g += `<path class="opening-symbol" pointer-events="none"
+                           d="M ${r.x + r.w} ${r.y} L ${r.x} ${cy} L ${r.x + r.w} ${r.y + r.h}"/>`;
+            }
+          }
+
+          // Откидная V (фрамужная) — петли снизу, верх откидывается внутрь
+          if (cfg.type === 'tilt' || cfg.type === 'tilt-turn') {
+            g += `<path class="opening-symbol" pointer-events="none"
+                         d="M ${r.x} ${r.y + r.h} L ${cx} ${r.y} L ${r.x + r.w} ${r.y + r.h}"/>`;
+          }
+        }
+
+        g += `</g>`;
+        svgPanes.innerHTML += g;
+      });
+    }
+
+    /* -------- UI конфигурации створок -------- */
+    function renderSashConfig() {
+      const container = document.getElementById('sashConfig');
+      container.innerHTML = '';
+
+      const configs = getSashConfigs(sashCount);
+
+      configs.forEach((cfg, i) => {
+        const isFixed = cfg.type === 'fixed';
+        const item = document.createElement('div');
+        item.className = 'sash-config-item';
+
+        item.innerHTML = `
+          <div class="sash-config-head">
+            <span class="sash-label">Створка ${i + 1}</span>
+          </div>
+          <div class="sash-config-controls">
+            <select class="sash-type-select" data-sash="${i}">
+              <option value="tilt-turn" ${cfg.type === 'tilt-turn' ? 'selected' : ''}>Поворотно-откидная</option>
+              <option value="turn" ${cfg.type === 'turn' ? 'selected' : ''}>Поворотная</option>
+              <option value="tilt" ${cfg.type === 'tilt' ? 'selected' : ''}>Фрамужная</option>
+              <option value="fixed" ${cfg.type === 'fixed' ? 'selected' : ''}>Глухая</option>
+            </select>
+            <select class="sash-hinge-select" data-sash="${i}" ${isFixed ? 'disabled' : ''}>
+              <option value="left" ${cfg.hinge === 'left' ? 'selected' : ''}>Петли слева</option>
+              <option value="right" ${cfg.hinge === 'right' ? 'selected' : ''}>Петли справа</option>
+            </select>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      // Обработчики
+      container.querySelectorAll('.sash-type-select').forEach((el) => {
+        el.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.sash);
+          sashTypes[idx] = e.target.value;
+          renderSashConfig();
+          drawWindow();
+          calculateConstructor();
+        });
+      });
+      container.querySelectorAll('.sash-hinge-select').forEach((el) => {
+        el.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.sash);
+          sashHinges[idx] = e.target.value;
+          drawWindow();
+        });
+      });
+    }
+
+    /* -------- Переключение количества створок -------- */
+    function setSashCount(count) {
+      sashCount = count;
+      if (count === 1) {
+        sashTypes = ['tilt-turn'];
+        sashHinges = ['left'];
+      } else if (count === 2) {
+        sashTypes = ['tilt-turn', 'tilt-turn'];
+        sashHinges = ['left', 'right'];
+      } else {
+        sashTypes = ['tilt-turn', 'fixed', 'tilt-turn'];
+        sashHinges = ['left', 'right', 'right'];
+      }
+      renderSashConfig();
+      drawWindow();
+      calculateConstructor();
+    }
+
+    typeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        setSashCount(Number(btn.dataset.type));
+      });
+    });
+
+    /* -------- Расчёт цены -------- */
+    function calculateConstructor() {
+      const profileRate = Number(cProfile.value);
+      const baseRate = profileRate === 60 ? 8900 : 11200;
+      const glassExtra = Number(cGlass.value);
+      const width = Number(cWidth.value) || 0;
+      const height = Number(cHeight.value) || 0;
+      const area = width * height;
+
+      const configs = getSashConfigs(sashCount);
+
+      // Средний коэффициент типа створок
+      let multSum = 0;
+      configs.forEach((cfg) => {
+        if (cfg.type === 'fixed') multSum += 0.78;
+        else if (cfg.type === 'tilt-turn') multSum += 1.0;
+        else if (cfg.type === 'turn') multSum += 0.9;
+        else if (cfg.type === 'tilt') multSum += 0.88;
+      });
+      const avgMult = multSum / configs.length;
+
+      // Коэффициент количества створок (импосты, фурнитура, сборка)
+      let countMult = 1;
+      if (sashCount === 2) countMult = 1.12;
+      if (sashCount === 3) countMult = 1.22;
+
+      const materials = area * (baseRate + glassExtra) * avgMult * countMult;
+      const install = cInstall.checked ? 3500 : 0;
+      const total = materials + install;
+
+      constructorPrice.textContent = formatPrice(total);
+
+      const typeSummary = configs
+        .map((c) => TYPE_LABELS[c.type])
+        .join(' · ');
+      constructorDetails.textContent =
+        `${area.toFixed(2)} м² · ${sashCount} створки · ${typeSummary}`;
+    }
+
+    [cProfile, cGlass, cWidth, cHeight, cInstall].forEach((el) => {
+      el.addEventListener('input', calculateConstructor);
+      el.addEventListener('change', calculateConstructor);
+    });
+
+    // Инициализация конструктора
+    renderSashConfig();
+    drawWindow();
+    calculateConstructor();
+
+    /* ============================================================
+       ОБЩИЙ КАЛЬКУЛЯТОР (окна/двери/раздвижные)
+       ============================================================ */
+    const productType = document.getElementById('productType');
+    const glassType = document.getElementById('glassType');
+    const widthInput = document.getElementById('width');
+    const heightInput = document.getElementById('height');
+    const installCheckbox = document.getElementById('install');
+    const resultPrice = document.getElementById('resultPrice');
+    const resultDetails = document.getElementById('resultDetails');
+
+    const PRICES = {
+      'window-60': { type: 'area', rate: 8900, label: 'Окно Gealan 60' },
+      'window-72': { type: 'area', rate: 11200, label: 'Окно Gealan 72' },
+      'door-single': { type: 'fixed', rate: 22000, label: 'Дверь одностворчатая' },
+      'door-stulp': { type: 'fixed', rate: 28000, label: 'Дверь штюльповая' },
+      'sliding': { type: 'area', rate: 13500, label: 'Раздвижная конструкция' }
+    };
+
+    function calculate() {
+      const pt = productType.value;
+      const config = PRICES[pt];
+      const glassExtra = Number(glassType.value);
+      const width = Number(widthInput.value) || 0;
+      const height = Number(heightInput.value) || 0;
+      const area = width * height;
+
+      let base = 0;
+      let details = '';
+
+      if (config.type === 'area') {
+        base = area * (config.rate + glassExtra);
+        details = `Площадь: ${area.toFixed(2)} м² · Ставка: ${formatPrice(config.rate)}/м²`;
+        if (glassExtra > 0) details += ` · Стеклопакет: +${formatPrice(glassExtra)}/м²`;
+      } else {
+        base = config.rate + glassExtra;
+        details = `${config.label} · Базовая цена: ${formatPrice(config.rate)}`;
+        if (glassExtra > 0) details += ` · Стеклопакет: +${formatPrice(glassExtra)}`;
+      }
+
+      const install = installCheckbox.checked ? 3500 : 0;
+      const total = base + install;
+
+      resultPrice.textContent = formatPrice(total);
+      resultDetails.textContent = details + (install ? ' · Монтаж: 3 500 ₽' : '');
+    }
+
+    [productType, glassType, widthInput, heightInput, installCheckbox].forEach((el) => {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    productType.addEventListener('change', () => {
+      const pt = productType.value;
+      if (pt === 'door-single') { widthInput.value = 0.9; heightInput.value = 2.1; }
+      else if (pt === 'door-stulp') { widthInput.value = 1.2; heightInput.value = 2.1; }
+      calculate();
+    });
+
+    calculate();
+
+    /* ============================================================
+       ОТПРАВКА ЗАЯВКИ В MAX
+       ============================================================ */
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      successMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone) {
+        alert('Пожалуйста, укажите имя и телефон.');
+        return;
+      }
+
+      const text =
+        `Новая заявка с сайта ЕвроПласт\n\n` +
+        `Имя: ${name}\n` +
+        `Телефон: ${phone}\n` +
+        `Интересует: ${service}\n` +
+        `Комментарий: ${message || '—'}`;
+
+      try {
+        const response = await fetch(MAX_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${MAX_BOT_TOKEN}`
+          },
+          body: JSON.stringify({ chat_id: MAX_CHAT_ID, text: text })
+        });
+
+        if (!response.ok) throw new Error(`MAX API error: ${response.status}`);
+
+        successMessage.style.display = 'block';
+        contactForm.reset();
+        setTimeout(() => { successMessage.style.display = 'none'; }, 6000);
+      } catch (error) {
+        console.error('Ошибка отправки в MAX:', error);
+        errorMessage.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
