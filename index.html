@@ -200,3 +200,26 @@ document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));
 state.type=b.dataset.type;state.typeName=Reflect.get(typeNames,state.type);
 if(state.type==='win1')state.sashes=new Array('tilt');
 else if(state.type==='door')state.sashes=new Array('turn');
+else if(state.type==='win2')state.sashes=new Array('fix','tilt');
+else if(state.type==='balcony')state.sashes=new Array('fix','turn');
+else if(state.type==='provedal')state.sashes=new Array('slide','slide','slide');
+else state.sashes=new Array('fix','tilt','fix');
+syncSashControls();updateUI();
+}));
+document.querySelectorAll('.color-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.color=b.dataset.color;state.colorName=b.dataset.name;updateUI();}));
+wR.addEventListener('input',e=>{state.width=e.target.value;updateUI();});
+hR.addEventListener('input',e=>{state.height=e.target.value;updateUI();});
+pS.addEventListener('change',updateUI);
+document.querySelectorAll('.checkboxes input').forEach(c=>c.addEventListener('change',updateUI));
+document.getElementById('sendMaxBtn').addEventListener('click',()=>{
+const n=document.getElementById('clientName').value.trim()||'Не указано',p=document.getElementById('clientPhone').value.trim()||'Не указан';
+const sashDesc=state.sashes.map((s,i)=>(i+1)+'-я: '+getSashName(s)).join(', ');
+const txt='Заявка ЕвроПласт:\nКонструкция: '+state.typeName+'\nСтворки: '+sashDesc+'\nРазмеры: '+state.width+'x'+state.height+' мм\nПрофиль: '+pS.value+'\nЦвет: '+state.colorName+'\nИмя: '+n+'\nТелефон: '+p;
+if(navigator.clipboard)navigator.clipboard.writeText(txt);
+document.getElementById('statusMsg').style.display='block';
+window.open('https://max.ru');
+});
+syncSashControls();updateUI();
+</script>
+</body>
+</html>
