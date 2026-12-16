@@ -56,5 +56,58 @@ body{font-family:sans-serif;background:var(--bg);color:var(--text);line-height:1
 <button class="btn-max" id="send">Отправить расчёт в Max</button>
 </div></div></section>
 <div class="gallery-grid"><div class="photo-card"><div class="photo-box"><img src="photo1.jpg.jfif"></div></div><div class="photo-card"><div class="photo-box"><img src="photo2.jpg.jfif"></div></div></div>
-</div>
+</div><script>
+let cnt=2,ms=new Array('fix','tilt');
+const nm={fix:'Глухая',turn:'Поворотная',tilt:'Поворотно-откидная'};
+const wr=document.getElementById('wr'),hr=document.getElementById('hr');
+function build(){
+const box=document.getElementById('sc');box.innerHTML='';
+for(let i=0;i<cnt;i++){
+const s=document.createElement('select');s.className='field-inp';
+for(const k in nm){const o=document.createElement('option');o.value=k;o.text=(i+1)+'-я: '+Reflect.get(nm,k);if(ms.at(i)===k)o.selected=true;s.add(o);}
+s.onchange=e=>{ms.splice(i,1,e.target.value);draw();};
+box.add(s);
+}}
+function draw(){
+const w=wr.value,h=hr.value;
+document.getElementById('wv').textContent=w+' мм';
+document.getElementById('hv').textContent=h+' мм';
+document.getElementById('dimReadout').textContent=w+' × '+h+' мм';
+const sw=180/cnt;
+let svg='<svg width="190" height="170" viewBox="0 0 190 170"><rect x="2" y="2" width="186" height="166" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>';
+for(let i=0;i<cnt;i++){
+const x=5+i*sw,m=ms.at(i);
+svg+='<rect x="'+x+'" y="5" width="'+(sw-2)+'" height="160" fill="#bae6fd" stroke="#64748b" stroke-width="1.5"/>';
+if(m!=='fix'){
+svg+='<rect x="'+(x+4)+'" y="9" width="'+(sw-10)+'" height="152" fill="none" stroke="#0284c7" stroke-width="2"/>';
+svg+='<line x1="'+(x+sw-6)+'" y1="9" x2="'+(x+4)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
+svg+='<line x1="'+(x+sw-6)+'" y1="161" x2="'+(x+4)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
+if(m==='tilt'){
+svg+='<line x1="'+(x+4)+'" y1="161" x2="'+(x+sw/2)+'" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
+svg+='<line x1="'+(x+sw-6)+'" y1="161" x2="'+(x+sw/2)+'" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
+}
+svg+='<rect x="'+(x+6)+'" y="78" width="3.5" height="14" rx="1" fill="#334155"/>';
+}}
+svg+='</svg>';
+document.getElementById('svgPreview').innerHTML=svg;
+const desc=ms.map((v,i)=>(i+1)+'-я: '+Reflect.get(nm,v).toLowerCase()).join(', ');
+document.getElementById('specSummary').innerHTML='<b>Конструкция:</b> '+cnt+'-створчатое окно<br><b>Створки:</b> '+desc+'<br><b>Размер:</b> '+w+' × '+h+' мм';
+}
+document.querySelectorAll('.type-btn').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+cnt=Number(b.dataset.t);ms=new Array(cnt).fill('fix');ms.splice(cnt-1,1,'tilt');
+build();draw();
+});
+wr.oninput=draw;hr.oninput=draw;
+document.getElementById('send').onclick=()=>{
+const desc=ms.map((v,i)=>(i+1)+'-я: '+Reflect.get(nm,v)).join(', ');
+const txt='Заявка ЕвроПласт:\nОкно: '+cnt+'-створчатое ('+desc+')\nРазмеры: '+wr.value+'×'+hr.value+' мм';
+if(navigator.clipboard)navigator.clipboard.writeText(txt);
+window.open('https://max.ru');
+};
+build();draw();
+</script>
+</body>
+</html>
+
 
