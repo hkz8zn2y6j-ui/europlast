@@ -18,19 +18,16 @@
       --border: #dce7f2;
       --shadow: 0 18px 45px rgba(11, 31, 58, 0.12);
       --radius: 18px;
-      --brand-blue: #1B4F9C;
+      --brand: #1B4F9C;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
       background: var(--white);
       line-height: 1.55;
     }
-
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
     img { max-width: 100%; display: block; }
@@ -38,803 +35,331 @@
     .container { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
     .section { padding: 86px 0; }
     .section-head { max-width: 720px; margin-bottom: 40px; }
-    .section-head h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.15;
-      margin-bottom: 14px;
-      color: var(--dark);
-    }
+    .section-head h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin-bottom: 14px; color: var(--dark); }
     .section-head p { color: var(--muted); font-size: 17px; }
-
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: #fff3e6;
-      color: #c85d00;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border-radius: 999px;
+      background: #fff3e6; color: #c85d00;
+      font-size: 13px; font-weight: 700; margin-bottom: 16px;
     }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 14px 22px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--white);
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
-      box-shadow: 0 12px 24px rgba(255, 122, 0, 0.25);
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 22px; border: 0; border-radius: 12px;
+      background: var(--accent); color: #fff; font-weight: 700; cursor: pointer;
+      transition: .2s ease; box-shadow: 0 12px 24px rgba(255,122,0,.25);
     }
     .btn:hover { background: #e96c00; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--dark);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
+    .btn-outline { background: transparent; color: var(--dark); border: 1px solid var(--border); box-shadow: none; }
     .btn-outline:hover { background: var(--light); }
     .btn-small { padding: 11px 16px; font-size: 14px; }
 
     /* ===== HEADER ===== */
-    .topbar {
-      background: var(--dark);
-      color: #d4e2f0;
-      font-size: 13px;
-      padding: 8px 0;
-    }
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    .topbar { background: var(--dark); color: #d4e2f0; font-size: 13px; padding: 8px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .topbar a { color: #fff; font-weight: 700; }
     .topbar a:hover { color: var(--accent-2); }
 
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(220, 231, 242, 0.8);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220,231,242,.8);
     }
-    .header-inner {
-      height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--dark);
-      letter-spacing: -0.03em;
-    }
+    .header-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; }
     .logo-svg { height: 44px; width: auto; display: block; }
     .footer .logo-svg { height: 54px; }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 15px;
-      font-weight: 600;
-    }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
     .nav a:not(.btn):hover { color: var(--accent); }
-
     .burger {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      font-size: 22px;
-      cursor: pointer;
-      color: var(--dark);
+      display: none; width: 44px; height: 44px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: #fff; font-size: 22px; cursor: pointer; color: var(--dark);
     }
 
     /* ===== HERO ===== */
     .hero {
       padding: 74px 0 90px;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(255, 122, 0, 0.12), transparent 28%),
-        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      background: radial-gradient(circle at 85% 15%, rgba(255,122,0,.12), transparent 28%),
+                  linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
       overflow: hidden;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.06;
-      letter-spacing: -0.04em;
-      color: var(--dark);
-      margin-bottom: 20px;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; }
+    .hero h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.06; letter-spacing: -.04em; color: var(--dark); margin-bottom: 20px; }
     .hero h1 span { color: var(--accent); }
-    .hero p {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 560px; margin-bottom: 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
     .stats { display: flex; flex-wrap: wrap; gap: 28px; }
     .stat strong { display: block; font-size: 28px; color: var(--dark); line-height: 1.1; }
     .stat span { color: var(--muted); font-size: 14px; }
 
-    .hero-visual {
-      position: relative;
-      min-height: 470px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .hero-visual { position: relative; min-height: 470px; display: flex; align-items: center; justify-content: center; }
     .window-illustration {
-      width: min(370px, 82vw);
-      aspect-ratio: 1 / 1.06;
-      background: #fff;
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 34px 70px rgba(11, 31, 58, 0.18);
-      position: relative;
+      width: min(370px, 82vw); aspect-ratio: 1 / 1.06;
+      background: #fff; border-radius: 22px; padding: 14px;
+      box-shadow: 0 34px 70px rgba(11,31,58,.18); position: relative;
     }
     .window-glass {
-      height: 100%;
-      border-radius: 12px;
-      background: #dcecf8;
-      padding: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 10px;
-      overflow: hidden;
+      height: 100%; border-radius: 12px; background: #dcecf8; padding: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; overflow: hidden;
     }
-    .pane {
-      border-radius: 6px;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #e9f8ff 0%, #a7dcff 48%, #d7f0ff 100%);
-    }
+    .pane { border-radius: 6px; position: relative; overflow: hidden; background: linear-gradient(135deg, #e9f8ff 0%, #a7dcff 48%, #d7f0ff 100%); }
     .pane::after {
-      content: "";
-      position: absolute;
-      inset: -30%;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.68) 50%, transparent 58%);
+      content: ""; position: absolute; inset: -30%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.68) 50%, transparent 58%);
       transform: rotate(8deg);
     }
     .window-sill {
-      position: absolute;
-      left: -7%;
-      bottom: -18px;
-      width: 114%;
-      height: 22px;
-      border-radius: 7px;
-      background: #f4f7fb;
-      box-shadow: 0 10px 22px rgba(11, 31, 58, 0.13);
+      position: absolute; left: -7%; bottom: -18px; width: 114%; height: 22px;
+      border-radius: 7px; background: #f4f7fb; box-shadow: 0 10px 22px rgba(11,31,58,.13);
     }
     .floating-card {
-      position: absolute;
-      right: 0;
-      bottom: 36px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 15px 17px;
-      box-shadow: var(--shadow);
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      max-width: 250px;
-      animation: float 4s ease-in-out infinite;
+      position: absolute; right: 0; bottom: 36px;
+      background: #fff; border-radius: 16px; padding: 15px 17px;
+      box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center;
+      max-width: 250px; animation: float 4s ease-in-out infinite;
     }
     .floating-card .icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: #fff3e6;
-      font-size: 20px;
-      flex: 0 0 auto;
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; background: #fff3e6; font-size: 20px; flex: 0 0 auto;
     }
     .floating-card strong { display: block; color: var(--dark); font-size: 15px; }
     .floating-card small { color: var(--muted); font-size: 12px; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
     /* ===== ADVANTAGES ===== */
     .advantages { background: var(--light); }
-    .cards-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .advantage-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: 0.2s ease;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: .2s ease;
     }
     .advantage-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .adv-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: #fff3e6;
-      color: var(--accent);
-      font-size: 22px;
-      margin-bottom: 16px;
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; background: #fff3e6; color: var(--accent);
+      font-size: 22px; margin-bottom: 16px;
     }
     .advantage-card h3 { font-size: 18px; margin-bottom: 8px; color: var(--dark); }
     .advantage-card p { color: var(--muted); font-size: 14px; }
 
     /* ===== CATALOG ===== */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .product-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #fff;
-      transition: 0.2s ease;
-      display: flex;
-      flex-direction: column;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; background: #fff; transition: .2s ease;
+      display: flex; flex-direction: column;
     }
     .product-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
     .product-image {
       height: 210px;
-      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,0.9), transparent 22%),
+      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.9), transparent 22%),
                   linear-gradient(135deg, #dff2ff, #8dcfff);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
+      display: grid; place-items: center; position: relative; overflow: hidden;
     }
     .product-image::before {
-      content: "";
-      width: 150px;
-      height: 130px;
-      border: 10px solid #fff;
-      border-radius: 8px;
+      content: ""; width: 150px; height: 130px;
+      border: 10px solid #fff; border-radius: 8px;
       background: linear-gradient(135deg, #e8f8ff, #b9e4ff);
-      box-shadow: 0 16px 30px rgba(11, 31, 58, 0.15);
+      box-shadow: 0 16px 30px rgba(11,31,58,.15);
     }
     .product-image::after {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 10px;
-      background: #fff;
-      top: 50%;
-      transform: translateY(-50%);
+      content: ""; position: absolute; width: 150px; height: 10px;
+      background: #fff; top: 50%; transform: translateY(-50%);
     }
     .product-image.door {
-      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,0.9), transparent 22%),
+      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.9), transparent 22%),
                   linear-gradient(135deg, #f3e6d6, #c9a273);
     }
     .product-image.door::before {
-      width: 90px;
-      height: 150px;
-      border-radius: 6px;
+      width: 90px; height: 150px; border-radius: 6px;
       background: linear-gradient(180deg, #e9d8bf, #b88a52);
     }
     .product-image.door::after {
-      width: 8px;
-      height: 150px;
-      top: 50%;
-      left: calc(50% + 20px);
+      width: 8px; height: 150px; top: 50%; left: calc(50% + 20px);
       transform: translateY(-50%);
     }
     .product-image.sliding {
-      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,0.9), transparent 22%),
+      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.9), transparent 22%),
                   linear-gradient(135deg, #e3f7ef, #82cdb1);
     }
     .product-image.sliding::before {
-      width: 190px;
-      height: 120px;
-      border-radius: 4px;
+      width: 190px; height: 120px; border-radius: 4px;
       background: linear-gradient(135deg, #e6fbf2, #a8e6cf);
     }
     .product-image.sliding::after {
-      width: 3px;
-      height: 120px;
-      top: 50%;
-      left: 50%;
+      width: 3px; height: 120px; top: 50%; left: 50%;
       transform: translate(-50%, -50%);
     }
     .product-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
     .product-body h3 { font-size: 20px; color: var(--dark); margin-bottom: 8px; }
     .product-body ul { list-style: none; margin-bottom: 18px; flex: 1; }
-    .product-body ul li {
-      color: var(--muted);
-      font-size: 14px;
-      padding: 5px 0 5px 20px;
-      position: relative;
-    }
-    .product-body ul li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 5px;
-      color: var(--accent);
-      font-weight: 800;
-    }
+    .product-body ul li { color: var(--muted); font-size: 14px; padding: 5px 0 5px 20px; position: relative; }
+    .product-body ul li::before { content: "✓"; position: absolute; left: 0; top: 5px; color: var(--accent); font-weight: 800; }
     .price { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
     .price strong { display: block; font-size: 25px; color: var(--dark); line-height: 1.2; }
 
     /* ===== CONSTRUCTOR ===== */
     .constructor { background: var(--light); }
-    .constructor-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: start;
-    }
+    .constructor-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
     .constructor-panel {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
     }
-    .constructor-panel h3 {
-      font-size: 16px;
-      color: var(--dark);
-      margin-bottom: 12px;
-      margin-top: 18px;
-    }
+    .constructor-panel h3 { font-size: 16px; color: var(--dark); margin: 18px 0 12px; }
     .constructor-panel h3:first-child { margin-top: 0; }
 
-    .type-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 8px;
-    }
+    .type-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
     .type-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 12px 10px;
-      cursor: pointer;
-      text-align: center;
-      font-weight: 700;
-      color: var(--muted);
-      transition: 0.2s ease;
-      font-size: 13px;
+      border: 1px solid var(--border); background: #fff; border-radius: 12px;
+      padding: 12px 10px; cursor: pointer; text-align: center; font-weight: 700;
+      color: var(--muted); transition: .2s ease; font-size: 13px;
     }
-    .type-btn.active {
-      border-color: var(--accent);
-      background: #fff7ef;
-      color: var(--dark);
-      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.12);
-    }
-    .type-btn small {
-      display: block;
-      font-weight: 500;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .type-btn.active { border-color: var(--accent); background: #fff7ef; color: var(--dark); box-shadow: 0 0 0 3px rgba(255,122,0,.12); }
+    .type-btn small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    /* Per-sash config */
     .sash-config { display: grid; gap: 10px; margin-bottom: 4px; }
-    .sash-config-item {
-      background: #f7fbff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .sash-config-head { margin-bottom: 8px; }
-    .sash-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--dark);
-    }
-    .sash-config-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .sash-config-item { background: #f7fbff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .sash-label { font-size: 13px; font-weight: 700; color: var(--dark); display: block; margin-bottom: 8px; }
+    .sash-config-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sash-config-controls select {
-      font-size: 12.5px;
-      padding: 7px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
+      font-size: 12.5px; padding: 7px 8px; border-radius: 7px;
+      border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer;
     }
-    .sash-config-controls select:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      background: #f4f8fc;
-    }
+    .sash-config-controls select:disabled { opacity: .5; cursor: not-allowed; background: #f4f8fc; }
 
-    .constructor-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 4px;
+    .constructor-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 10px; padding: 11px 12px; outline: none; font-size: 14px;
     }
-    .constructor-fields .field label { color: var(--muted); font-size: 12.5px; font-weight: 600; }
-    .constructor-fields .field input,
-    .constructor-fields .field select {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,122,0,.14);
     }
-    .constructor-fields .field input:focus,
-    .constructor-fields .field select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.14);
-    }
-    .constructor-fields .checkbox-row {
-      color: var(--muted);
-      font-size: 13.5px;
-    }
+    .constructor-fields .checkbox-row { color: var(--muted); font-size: 13.5px; }
     .constructor-fields .checkbox-row input { accent-color: var(--accent); }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; }
 
     .constructor-total {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .constructor-total strong {
-      font-size: 28px;
-      color: var(--dark);
-      line-height: 1.1;
-      display: block;
-    }
-    .constructor-total small {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    #constructorDetails {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 12px;
-      max-width: 280px;
-    }
+    .constructor-total strong { font-size: 28px; color: var(--dark); line-height: 1.1; display: block; }
+    .constructor-total small { display: block; color: var(--muted); font-size: 12px; }
+    #constructorDetails { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; max-width: 280px; }
 
     .constructor-preview {
-      background: #f7fbff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 320px;
+      background: #f7fbff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; align-items: center; justify-content: center; min-height: 320px;
     }
-    .preview-hint {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.45;
-    }
+    .preview-hint { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.45; }
 
     .window-svg { width: 100%; max-width: 420px; height: auto; display: block; }
 
-    /* SVG elements */
-    .frame-outer {
-      fill: #ffffff;
-      stroke: #c8d6e4;
-      stroke-width: 6;
-    }
-    .sash-body {
-      transform-box: fill-box;
-      transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1);
-    }
-    .sash-frame {
-      fill: #ffffff;
-      stroke: #c8d6e4;
-      stroke-width: 3;
-    }
-    .sash-glass {
-      fill: url(#glassGrad);
-      stroke: #e8f4fc;
-      stroke-width: 1.5;
-    }
-    .sash-handle {
-      fill: #8a9aad;
-      stroke: #61758a;
-      stroke-width: 1;
-    }
+    .frame-outer { fill: #ffffff; stroke: var(--brand); stroke-width: 4; }
+    .sash-body { transition: transform .55s cubic-bezier(.34, 1.3, .64, 1); transform-box: view-box; }
+    .sash-frame { fill: #ffffff; stroke: #9ab5cc; stroke-width: 2.5; transition: stroke .2s ease; }
+    .sash-glass { fill: url(#glassGrad); stroke: #e8f4fc; stroke-width: 1.5; }
+    .sash-handle { fill: #8a9aad; stroke: #61758a; stroke-width: 1; }
     .opening-symbol {
-      fill: none;
-      stroke: #ff7a00;
-      stroke-width: 2;
-      stroke-dasharray: 6 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.85;
+      fill: none; stroke: var(--accent); stroke-width: 2.2;
+      stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; opacity: .9;
     }
     .sash-wrapper:not(.fixed) { cursor: pointer; }
-
-    /* Hover: animation per type + hinge */
-    .sash-wrapper.type-turn.hinge-left .sash-body { transform-origin: 0% 50%; }
-    .sash-wrapper.type-turn.hinge-right .sash-body { transform-origin: 100% 50%; }
-    .sash-wrapper.type-tilt .sash-body { transform-origin: 50% 100%; }
-    .sash-wrapper.type-tilt-turn.hinge-left .sash-body { transform-origin: 0% 100%; }
-    .sash-wrapper.type-tilt-turn.hinge-right .sash-body { transform-origin: 100% 100%; }
-
-    .sash-wrapper.type-turn:not(.fixed):hover .sash-body { transform: scaleX(0.72); }
-    .sash-wrapper.type-tilt:not(.fixed):hover .sash-body { transform: scaleY(0.68); }
-    .sash-wrapper.type-tilt-turn:not(.fixed):hover .sash-body { transform: scale(0.82, 0.88); }
-
-    .sash-wrapper:not(.fixed):hover .sash-frame {
-      stroke: var(--accent);
-    }
+    .sash-wrapper:not(.fixed):hover .sash-frame { stroke: var(--accent); stroke-width: 3; }
+    .sash-wrapper.type-turn:not(.fixed):hover .sash-body { transform: scaleX(.7); }
+    .sash-wrapper.type-tilt:not(.fixed):hover .sash-body { transform: scaleY(.66); }
+    .sash-wrapper.type-tilt-turn:not(.fixed):hover .sash-body { transform: scale(.8, .88); }
 
     /* ===== GALLERY ===== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .gallery-card {
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--border);
-      transition: 0.2s ease;
+      border-radius: var(--radius); overflow: hidden; background: #fff;
+      border: 1px solid var(--border); transition: .2s ease;
     }
     .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .gallery-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      background: #e8f4fc;
-    }
-    .gallery-card figcaption {
-      padding: 14px 16px;
-      font-size: 14px;
-      color: var(--dark);
-      font-weight: 600;
-    }
-    .gallery-card figcaption span {
-      display: block;
-      font-weight: 400;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
-    }
+    .gallery-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e8f4fc; }
+    .gallery-card figcaption { padding: 14px 16px; font-size: 14px; color: var(--dark); font-weight: 600; }
+    .gallery-card figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 4px; }
 
     /* ===== CALCULATOR ===== */
     .calculator { background: var(--dark); color: #fff; }
     .calculator .section-head h2 { color: #fff; }
     .calculator .section-head p { color: #b9c9da; }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: stretch;
-    }
+    .calc-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: stretch; }
     .calc-form, .calc-result {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius);
-      padding: 26px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius); padding: 26px;
     }
-    .calc-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .calculator .field label { color: #d8e4f0; }
+    .calculator .field input, .calculator .field select, .calculator .field textarea {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff;
     }
-    .field { display: flex; flex-direction: column; gap: 7px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 13px; font-weight: 600; color: #d8e4f0; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      border-radius: 10px;
-      padding: 12px 13px;
-      outline: none;
-    }
-    .field select option { color: #1c2b3a; background: #fff; }
-    .checkbox-row {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #d8e4f0;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .calculator .field select option { color: #1c2b3a; background: #fff; }
+    .calculator .checkbox-row { grid-column: 1 / -1; color: #d8e4f0; font-size: 14px; }
     .calc-result {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(145deg, rgba(255,122,0,0.18), rgba(255,255,255,0.06));
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(145deg, rgba(255,122,0,.18), rgba(255,255,255,.06));
     }
     .calc-result h3 { font-size: 18px; margin-bottom: 20px; }
-    .result-price {
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 800;
-      line-height: 1;
-      color: #fff;
-      margin-bottom: 10px;
-    }
+    .result-price { font-size: clamp(36px, 5vw, 52px); font-weight: 800; line-height: 1; color: #fff; margin-bottom: 10px; }
     .calc-result p { color: #c8d6e4; font-size: 14px; margin-bottom: 22px; }
 
     /* ===== COMPLECTATION ===== */
     .complectation { background: var(--light); }
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
-    }
-    .comp-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 16px;
-      text-align: center;
-    }
+    .comp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .comp-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 16px; text-align: center; }
     .comp-icon { font-size: 30px; margin-bottom: 10px; display: block; }
     .comp-card h4 { font-size: 14px; color: var(--dark); }
 
     /* ===== REVIEWS ===== */
     .reviews { background: var(--light); }
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .review-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
     .stars { color: #ffb000; letter-spacing: 2px; margin-bottom: 13px; }
     .review-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
     .review-author { display: flex; align-items: center; gap: 11px; }
     .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #fff3e6;
-      color: #c85d00;
-      font-weight: 800;
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; background: #fff3e6; color: #c85d00; font-weight: 800;
     }
     .review-author strong { display: block; font-size: 14px; color: var(--dark); }
     .review-author span { font-size: 12px; color: var(--muted); }
 
     /* ===== CONTACT ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 34px;
-      align-items: start;
-    }
-    .contact-info h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.15;
-      color: var(--dark);
-      margin-bottom: 14px;
-    }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: start; }
+    .contact-info h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; color: var(--dark); margin-bottom: 14px; }
     .contact-info p { color: var(--muted); margin-bottom: 24px; }
     .contact-list { display: grid; gap: 14px; }
-    .contact-item {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      color: var(--dark);
-      font-weight: 600;
-    }
+    .contact-item { display: flex; gap: 12px; align-items: center; color: var(--dark); font-weight: 600; }
     .contact-item .icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: #fff3e6;
-      color: var(--accent);
-      flex: 0 0 auto;
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center; background: #fff3e6; color: var(--accent); flex: 0 0 auto;
     }
     .contact-form {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .contact-form .field label { color: var(--muted); }
-    .contact-form .field input,
-    .contact-form .field select,
-    .contact-form .field textarea {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
     }
     .contact-form .btn { grid-column: 1 / -1; width: 100%; }
-    .form-note {
-      grid-column: 1 / -1;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .form-note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: center; }
     .success-message {
-      grid-column: 1 / -1;
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #e9f8ef;
-      color: #1c7a43;
-      font-size: 14px;
-      font-weight: 600;
+      grid-column: 1 / -1; display: none; padding: 12px 14px; border-radius: 10px;
+      background: #e9f8ef; color: #1c7a43; font-size: 14px; font-weight: 600;
     }
     .error-message {
-      grid-column: 1 / -1;
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #fdeaea;
-      color: #b42318;
-      font-size: 14px;
-      font-weight: 600;
+      grid-column: 1 / -1; display: none; padding: 12px 14px; border-radius: 10px;
+      background: #fdeaea; color: #b42318; font-size: 14px; font-weight: 600;
     }
 
     /* ===== FOOTER ===== */
     .footer { background: var(--dark); color: #b9c9da; padding: 34px 0; }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .footer p { font-size: 13px; }
 
     /* ===== RESPONSIVE ===== */
@@ -845,38 +370,25 @@
       .product-grid, .review-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .comp-grid { grid-template-columns: repeat(3, 1fr); }
     }
-
     @media (max-width: 760px) {
       .section { padding: 64px 0; }
       .burger { display: block; }
       .nav {
-        display: none;
-        position: absolute;
-        top: 78px;
-        left: -16px;
-        right: -16px;
-        background: #fff;
-        border-bottom: 1px solid var(--border);
-        padding: 18px 20px 22px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 14px;
-        box-shadow: 0 20px 35px rgba(11,31,58,0.12);
+        display: none; position: absolute; top: 78px; left: -16px; right: -16px;
+        background: #fff; border-bottom: 1px solid var(--border);
+        padding: 18px 20px 22px; flex-direction: column; align-items: stretch;
+        gap: 14px; box-shadow: 0 20px 35px rgba(11,31,58,.12);
       }
       .nav.open { display: flex; }
       .nav .btn { width: 100%; }
-
       .hero { padding: 48px 0 70px; }
       .hero-visual { min-height: 330px; }
-      .floating-card { right: 0; bottom: 0; transform: scale(0.92); }
-
+      .floating-card { right: 0; bottom: 0; transform: scale(.92); }
       .cards-4, .product-grid, .review-grid, .gallery-grid { grid-template-columns: 1fr; }
       .comp-grid { grid-template-columns: repeat(2, 1fr); }
-      .calc-form, .contact-form { grid-template-columns: 1fr; }
+      .calc-form, .contact-form, .constructor-fields { grid-template-columns: 1fr; }
       .field.full, .checkbox-row, .contact-form .btn, .form-note,
       .success-message, .error-message { grid-column: auto; }
-
-      .constructor-fields { grid-template-columns: 1fr; }
       .type-switcher { grid-template-columns: 1fr; }
       .sash-config-controls { grid-template-columns: 1fr; }
       .logo-svg { height: 36px; }
@@ -898,33 +410,29 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#home" class="logo" aria-label="ЕвроПласт — главная">
-        <svg class="logo-svg" viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" role="img">
+        <!-- ЛОГОТИП: широкий viewBox, чтобы не обрезалась "Т" -->
+        <svg class="logo-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img">
           <defs>
             <linearGradient id="lgGreenH" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#A6DD52"/>
               <stop offset="100%" stop-color="#5AA81F"/>
             </linearGradient>
           </defs>
-          <!-- Верхний правый лепесток -->
-          <path d="M 235 22 Q 322 28 315 95 Q 290 58 235 48 Z"
-                fill="url(#lgGreenH)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Нижний левый лепесток -->
-          <path d="M 200 158 Q 113 152 120 85 Q 145 122 200 132 Z"
-                fill="url(#lgGreenH)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Центральный круг -->
-          <circle cx="215" cy="90" r="54" fill="#1B4F9C"/>
-          <circle cx="215" cy="90" r="44" fill="#FFFFFF"/>
-          <!-- Окно 2×2 -->
-          <rect x="176" y="51" width="78" height="78" rx="2" fill="#E8F4FC" stroke="#1B4F9C" stroke-width="3"/>
-          <line x1="215" y1="51" x2="215" y2="129" stroke="#1B4F9C" stroke-width="3"/>
-          <line x1="176" y1="90" x2="254" y2="90" stroke="#1B4F9C" stroke-width="3"/>
-          <!-- Текст -->
-          <text x="6" y="86" font-family="'Arial Narrow', Arial, sans-serif"
+          <path d="M 280 28 Q 350 30 360 95 Q 320 62 280 48 Z"
+                fill="url(#lgGreenH)" stroke="#8DD0EB" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 260 172 Q 190 170 180 105 Q 220 138 260 152 Z"
+                fill="url(#lgGreenH)" stroke="#8DD0EB" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="270" cy="100" r="58" fill="#1B4F9C"/>
+          <circle cx="270" cy="100" r="48" fill="#FFFFFF"/>
+          <rect x="235" y="65" width="70" height="70" rx="2" fill="#E8F4FC" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="270" y1="65" x2="270" y2="135" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="235" y1="100" x2="305" y2="100" stroke="#1B4F9C" stroke-width="3"/>
+          <text x="25" y="95" font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 font-size="56" font-weight="900" font-style="italic"
                 fill="#1B4F9C" letter-spacing="-2">Евро</text>
-          <text x="272" y="164" font-family="'Arial Narrow', Arial, sans-serif"
+          <text x="535" y="185" font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 font-size="56" font-weight="900" font-style="italic"
-                fill="#1B4F9C" letter-spacing="-2">Пласт</text>
+                fill="#1B4F9C" letter-spacing="-2" text-anchor="end">Пласт</text>
         </svg>
       </a>
 
@@ -954,12 +462,10 @@
             Полная комплектация: подоконники, отливы, пена, анкерные пластины,
             обналичник и стартовый профиль.
           </p>
-
           <div class="hero-actions">
             <a href="#constructor" class="btn">Собрать окно</a>
             <a href="#gallery" class="btn btn-outline">Фото Gealan</a>
           </div>
-
           <div class="stats">
             <div class="stat"><strong>Gealan 60/72</strong><span>немецкий профиль</span></div>
             <div class="stat"><strong>10 лет</strong><span>гарантия</span></div>
@@ -977,7 +483,6 @@
             </div>
             <div class="window-sill"></div>
           </div>
-
           <div class="floating-card">
             <div class="icon">🔥</div>
             <div>
@@ -997,7 +502,6 @@
           <h2>Делаем всё под ключ</h2>
           <p>От замера и производства до установки и полной комплектации.</p>
         </div>
-
         <div class="cards-4">
           <article class="advantage-card">
             <div class="adv-icon">📏</div>
@@ -1031,7 +535,6 @@
           <h2>Что мы производим и устанавливаем</h2>
           <p>Окна, двери и раздвижные конструкции для квартир, домов и коммерческих объектов.</p>
         </div>
-
         <div class="product-grid">
           <article class="product-card">
             <div class="product-image"></div>
@@ -1046,7 +549,6 @@
               <a href="#constructor" class="btn btn-small">Собрать</a>
             </div>
           </article>
-
           <article class="product-card">
             <div class="product-image"></div>
             <div class="product-body">
@@ -1060,7 +562,6 @@
               <a href="#constructor" class="btn btn-small">Собрать</a>
             </div>
           </article>
-
           <article class="product-card">
             <div class="product-image door"></div>
             <div class="product-body">
@@ -1074,7 +575,6 @@
               <a href="#calculator" class="btn btn-small">Рассчитать</a>
             </div>
           </article>
-
           <article class="product-card">
             <div class="product-image sliding"></div>
             <div class="product-body">
@@ -1106,16 +606,13 @@
             <h3>1. Количество створок</h3>
             <div class="type-switcher" id="typeSwitcher">
               <button type="button" class="type-btn active" data-type="1">
-                Одностворчатое
-                <small>1 створка</small>
+                Одностворчатое<small>1 створка</small>
               </button>
               <button type="button" class="type-btn" data-type="2">
-                Двухстворчатое
-                <small>2 створки</small>
+                Двухстворчатое<small>2 створки</small>
               </button>
               <button type="button" class="type-btn" data-type="3">
-                Трёхстворчатое
-                <small>3 створки</small>
+                Трёхстворчатое<small>3 створки</small>
               </button>
             </div>
 
@@ -1196,7 +693,6 @@
           <h2>Реальные окна Gealan 60 и 72</h2>
           <p>Примеры готовых конструкций. Внешний вид зависит от профиля, ламинации и фурнитуры.</p>
         </div>
-
         <div class="gallery-grid">
           <figure class="gallery-card">
             <img src="img/gallery/gealan-60-1.jpg" alt="Окно Gealan 60" loading="lazy"
@@ -1240,7 +736,6 @@
           <h2>Рассчитайте стоимость</h2>
           <p>Для окон и дверей. Точная цена — после бесплатного замера.</p>
         </div>
-
         <div class="calc-grid">
           <form class="calc-form" id="calcForm">
             <div class="field">
@@ -1274,7 +769,6 @@
               Добавить монтаж — 3 500 ₽
             </label>
           </form>
-
           <div class="calc-result">
             <div>
               <h3>Предварительная стоимость</h3>
@@ -1349,7 +843,6 @@
           <div class="eyebrow">Контакты</div>
           <h2>Запишитесь на бесплатный замер</h2>
           <p>Оставьте заявку — она уйдёт менеджеру в MAX. Или позвоните напрямую.</p>
-
           <div class="contact-list">
             <div class="contact-item">
               <div class="icon">📞</div>
@@ -1395,10 +888,8 @@
             <label for="message">Комментарий</label>
             <textarea id="message" rows="4" placeholder="Например: нужно 3 окна Gealan 72, балкон"></textarea>
           </div>
-
           <button class="btn" type="submit">Отправить заявку в MAX</button>
           <div class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</div>
-
           <div class="success-message" id="successMessage">
             Спасибо! Заявка отправлена менеджеру в MAX. Мы свяжемся с вами.
           </div>
@@ -1414,27 +905,27 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a href="#home" class="logo" aria-label="ЕвроПласт — главная">
-        <svg class="logo-svg" viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" role="img">
+        <svg class="logo-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img">
           <defs>
             <linearGradient id="lgGreenF" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#A6DD52"/>
               <stop offset="100%" stop-color="#5AA81F"/>
             </linearGradient>
           </defs>
-          <path d="M 235 22 Q 322 28 315 95 Q 290 58 235 48 Z"
-                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M 200 158 Q 113 152 120 85 Q 145 122 200 132 Z"
-                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="215" cy="90" r="54" fill="#FFFFFF"/>
-          <rect x="176" y="51" width="78" height="78" rx="2" fill="#E8F4FC" stroke="#1B4F9C" stroke-width="3"/>
-          <line x1="215" y1="51" x2="215" y2="129" stroke="#1B4F9C" stroke-width="3"/>
-          <line x1="176" y1="90" x2="254" y2="90" stroke="#1B4F9C" stroke-width="3"/>
-          <text x="6" y="86" font-family="'Arial Narrow', Arial, sans-serif"
+          <path d="M 280 28 Q 350 30 360 95 Q 320 62 280 48 Z"
+                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 260 172 Q 190 170 180 105 Q 220 138 260 152 Z"
+                fill="url(#lgGreenF)" stroke="#8DD0EB" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="270" cy="100" r="58" fill="#FFFFFF"/>
+          <rect x="235" y="65" width="70" height="70" rx="2" fill="#E8F4FC" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="270" y1="65" x2="270" y2="135" stroke="#1B4F9C" stroke-width="3"/>
+          <line x1="235" y1="100" x2="305" y2="100" stroke="#1B4F9C" stroke-width="3"/>
+          <text x="25" y="95" font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 font-size="56" font-weight="900" font-style="italic"
                 fill="#FFFFFF" letter-spacing="-2">Евро</text>
-          <text x="272" y="164" font-family="'Arial Narrow', Arial, sans-serif"
+          <text x="535" y="185" font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 font-size="56" font-weight="900" font-style="italic"
-                fill="#FFFFFF" letter-spacing="-2">Пласт</text>
+                fill="#FFFFFF" letter-spacing="-2" text-anchor="end">Пласт</text>
         </svg>
       </a>
       <p>© 2025 ЕвроПласт · г. Благовещенск, ул. Новотроицкое Шоссе, 29/4 · 8 924 841-05-97</p>
@@ -1466,8 +957,20 @@
     });
 
     /* ============================================================
-       КОНСТРУКТОР ОКОН
+       КОНСТРУКТОР ОКОН — SVG через createElementNS (работает везде)
        ============================================================ */
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function svgEl(name, attrs) {
+      const e = document.createElementNS(SVG_NS, name);
+      if (attrs) {
+        for (const k in attrs) {
+          if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+        }
+      }
+      return e;
+    }
+
     const typeButtons = document.querySelectorAll('.type-btn');
     const cProfile = document.getElementById('cProfile');
     const cGlass = document.getElementById('cGlass');
@@ -1478,16 +981,11 @@
     const constructorDetails = document.getElementById('constructorDetails');
     const svgPanes = document.getElementById('svgPanes');
 
-    // Состояние створок (индексируется по номеру створки)
     let sashCount = 1;
-    let sashTypes = ['tilt-turn'];   // 'tilt-turn' | 'turn' | 'tilt' | 'fixed'
-    let sashHinges = ['left'];       // 'left' | 'right'
+    let sashTypes = ['tilt-turn'];
+    let sashHinges = ['left'];
 
-    const SASH_FRACTIONS = {
-      1: [1.0],
-      2: [0.5, 0.5],
-      3: [0.28, 0.44, 0.28]
-    };
+    const SASH_FRACTIONS = { 1: [1.0], 2: [0.5, 0.5], 3: [0.28, 0.44, 0.28] };
 
     const TYPE_LABELS = {
       'tilt-turn': 'Поворотно-откидная',
@@ -1499,7 +997,6 @@
     const formatPrice = (value) =>
       new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₽';
 
-    /* -------- Конфигурация створок -------- */
     function getSashConfigs(count) {
       const fracs = SASH_FRACTIONS[count];
       const configs = [];
@@ -1513,101 +1010,104 @@
       return configs;
     }
 
-    /* -------- Отрисовка SVG -------- */
     function drawWindow() {
-      svgPanes.innerHTML = '';
+      // Очищаем
+      while (svgPanes.firstChild) svgPanes.removeChild(svgPanes.firstChild);
 
       const innerX = 30, innerY = 30, innerW = 340, innerH = 240;
       const configs = getSashConfigs(sashCount);
 
-      // Сначала посчитаем координаты всех створок
-      const sashRects = [];
       let cursorX = innerX;
       configs.forEach((cfg, i) => {
         const w = innerW * cfg.fraction;
-        sashRects.push({ x: cursorX, y: innerY, w: w, h: innerH });
+        const x = cursorX, y = innerY, h = innerH;
         cursorX += w;
-      });
 
-      // Отрисуем каждую створку
-      configs.forEach((cfg, i) => {
-        const r = sashRects[i];
         const isFixed = cfg.type === 'fixed';
         const hinge = cfg.hinge;
 
-        // Классы обёртки
-        const classes = ['sash-wrapper', 'type-' + cfg.type];
-        if (isFixed) classes.push('fixed');
-        classes.push('hinge-' + hinge);
+        // Wrapper
+        let cls = 'sash-wrapper type-' + cfg.type + ' hinge-' + hinge;
+        if (isFixed) cls += ' fixed';
+        const wrapper = svgEl('g', { class: cls, 'data-sash': i });
 
-        let g = `<g class="${classes.join(' ')}" data-sash="${i}">`;
+        // transform-origin в координатах SVG
+        let originX, originY;
+        if (cfg.type === 'tilt') {
+          originX = x + w / 2;
+          originY = y + h;
+        } else if (cfg.type === 'turn') {
+          originX = hinge === 'left' ? x : x + w;
+          originY = y + h / 2;
+        } else if (cfg.type === 'tilt-turn') {
+          originX = hinge === 'left' ? x : x + w;
+          originY = y + h;
+        } else {
+          originX = x;
+          originY = y;
+        }
 
-        // Тело створки (анимируемая группа)
-        g += `<g class="sash-body">`;
-        // Рамка створки
-        g += `<rect class="sash-frame" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="2"/>`;
-        // Стекло
+        const body = svgEl('g', {
+          class: 'sash-body',
+          style: `transform-origin:${originX}px ${originY}px;transform-box:view-box;`
+        });
+
+        body.appendChild(svgEl('rect', {
+          class: 'sash-frame', x, y, width: w, height: h, rx: 2
+        }));
+
         const gp = 10;
-        g += `<rect class="sash-glass" x="${r.x + gp}" y="${r.y + gp}"
-                     width="${r.w - gp*2}" height="${r.h - gp*2}" rx="2"/>`;
+        body.appendChild(svgEl('rect', {
+          class: 'sash-glass',
+          x: x + gp, y: y + gp,
+          width: w - gp * 2, height: h - gp * 2, rx: 2
+        }));
 
-        // Ручка — только у открывающихся створок
         if (!isFixed) {
           const hw = 7, hh = 22;
-          const hy = r.y + r.h/2 - hh/2;
-          const hx = hinge === 'left'
-            ? r.x + r.w - 16    // ручка справа
-            : r.x + 9;          // ручка слева
-          g += `<rect class="sash-handle" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="2"/>`;
+          const hy = y + h / 2 - hh / 2;
+          const hx = hinge === 'left' ? x + w - 16 : x + 9;
+          body.appendChild(svgEl('rect', {
+            class: 'sash-handle', x: hx, y: hy, width: hw, height: hh, rx: 2
+          }));
         }
-        g += `</g>`; // /sash-body
 
-        // Символы открывания (не анимируются)
+        wrapper.appendChild(body);
+
+        // Символы открывания
         if (!isFixed) {
-          const cx = r.x + r.w / 2;
-          const cy = r.y + r.h / 2;
-
-          // Поворотная V (направление открывания)
+          const cx = x + w / 2, cy = y + h / 2;
           if (cfg.type === 'turn' || cfg.type === 'tilt-turn') {
-            if (hinge === 'left') {
-              // Петли слева → открывается вправо (V вершиной вправо)
-              g += `<path class="opening-symbol" pointer-events="none"
-                           d="M ${r.x} ${r.y} L ${r.x + r.w} ${cy} L ${r.x} ${r.y + r.h}"/>`;
-            } else {
-              // Петли справа → открывается влево
-              g += `<path class="opening-symbol" pointer-events="none"
-                           d="M ${r.x + r.w} ${r.y} L ${r.x} ${cy} L ${r.x + r.w} ${r.y + r.h}"/>`;
-            }
+            const d = hinge === 'left'
+              ? `M ${x} ${y} L ${x + w} ${cy} L ${x} ${y + h}`
+              : `M ${x + w} ${y} L ${x} ${cy} L ${x + w} ${y + h}`;
+            wrapper.appendChild(svgEl('path', {
+              class: 'opening-symbol', d, 'pointer-events': 'none'
+            }));
           }
-
-          // Откидная V (фрамужная) — петли снизу, верх откидывается внутрь
           if (cfg.type === 'tilt' || cfg.type === 'tilt-turn') {
-            g += `<path class="opening-symbol" pointer-events="none"
-                         d="M ${r.x} ${r.y + r.h} L ${cx} ${r.y} L ${r.x + r.w} ${r.y + r.h}"/>`;
+            const d = `M ${x} ${y + h} L ${cx} ${y} L ${x + w} ${y + h}`;
+            wrapper.appendChild(svgEl('path', {
+              class: 'opening-symbol', d, 'pointer-events': 'none'
+            }));
           }
         }
 
-        g += `</g>`;
-        svgPanes.innerHTML += g;
+        svgPanes.appendChild(wrapper);
       });
     }
 
-    /* -------- UI конфигурации створок -------- */
     function renderSashConfig() {
       const container = document.getElementById('sashConfig');
       container.innerHTML = '';
-
       const configs = getSashConfigs(sashCount);
 
       configs.forEach((cfg, i) => {
         const isFixed = cfg.type === 'fixed';
         const item = document.createElement('div');
         item.className = 'sash-config-item';
-
         item.innerHTML = `
-          <div class="sash-config-head">
-            <span class="sash-label">Створка ${i + 1}</span>
-          </div>
+          <span class="sash-label">Створка ${i + 1}</span>
           <div class="sash-config-controls">
             <select class="sash-type-select" data-sash="${i}">
               <option value="tilt-turn" ${cfg.type === 'tilt-turn' ? 'selected' : ''}>Поворотно-откидная</option>
@@ -1624,7 +1124,6 @@
         container.appendChild(item);
       });
 
-      // Обработчики
       container.querySelectorAll('.sash-type-select').forEach((el) => {
         el.addEventListener('change', (e) => {
           const idx = Number(e.target.dataset.sash);
@@ -1643,7 +1142,6 @@
       });
     }
 
-    /* -------- Переключение количества створок -------- */
     function setSashCount(count) {
       sashCount = count;
       if (count === 1) {
@@ -1669,7 +1167,6 @@
       });
     });
 
-    /* -------- Расчёт цены -------- */
     function calculateConstructor() {
       const profileRate = Number(cProfile.value);
       const baseRate = profileRate === 60 ? 8900 : 11200;
@@ -1677,10 +1174,8 @@
       const width = Number(cWidth.value) || 0;
       const height = Number(cHeight.value) || 0;
       const area = width * height;
-
       const configs = getSashConfigs(sashCount);
 
-      // Средний коэффициент типа створок
       let multSum = 0;
       configs.forEach((cfg) => {
         if (cfg.type === 'fixed') multSum += 0.78;
@@ -1690,7 +1185,6 @@
       });
       const avgMult = multSum / configs.length;
 
-      // Коэффициент количества створок (импосты, фурнитура, сборка)
       let countMult = 1;
       if (sashCount === 2) countMult = 1.12;
       if (sashCount === 3) countMult = 1.22;
@@ -1700,10 +1194,7 @@
       const total = materials + install;
 
       constructorPrice.textContent = formatPrice(total);
-
-      const typeSummary = configs
-        .map((c) => TYPE_LABELS[c.type])
-        .join(' · ');
+      const typeSummary = configs.map((c) => TYPE_LABELS[c.type]).join(' · ');
       constructorDetails.textContent =
         `${area.toFixed(2)} м² · ${sashCount} створки · ${typeSummary}`;
     }
@@ -1714,12 +1205,16 @@
     });
 
     // Инициализация конструктора
-    renderSashConfig();
-    drawWindow();
-    calculateConstructor();
+    try {
+      renderSashConfig();
+      drawWindow();
+      calculateConstructor();
+    } catch (err) {
+      console.error('Ошибка конструктора:', err);
+    }
 
     /* ============================================================
-       ОБЩИЙ КАЛЬКУЛЯТОР (окна/двери/раздвижные)
+       ОБЩИЙ КАЛЬКУЛЯТОР
        ============================================================ */
     const productType = document.getElementById('productType');
     const glassType = document.getElementById('glassType');
@@ -1745,9 +1240,7 @@
       const height = Number(heightInput.value) || 0;
       const area = width * height;
 
-      let base = 0;
-      let details = '';
-
+      let base = 0, details = '';
       if (config.type === 'area') {
         base = area * (config.rate + glassExtra);
         details = `Площадь: ${area.toFixed(2)} м² · Ставка: ${formatPrice(config.rate)}/м²`;
@@ -1757,10 +1250,8 @@
         details = `${config.label} · Базовая цена: ${formatPrice(config.rate)}`;
         if (glassExtra > 0) details += ` · Стеклопакет: +${formatPrice(glassExtra)}`;
       }
-
       const install = installCheckbox.checked ? 3500 : 0;
       const total = base + install;
-
       resultPrice.textContent = formatPrice(total);
       resultDetails.textContent = details + (install ? ' · Монтаж: 3 500 ₽' : '');
     }
@@ -1769,14 +1260,12 @@
       el.addEventListener('input', calculate);
       el.addEventListener('change', calculate);
     });
-
     productType.addEventListener('change', () => {
       const pt = productType.value;
       if (pt === 'door-single') { widthInput.value = 0.9; heightInput.value = 2.1; }
       else if (pt === 'door-stulp') { widthInput.value = 1.2; heightInput.value = 2.1; }
       calculate();
     });
-
     calculate();
 
     /* ============================================================
@@ -1788,7 +1277,6 @@
 
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-
       successMessage.style.display = 'none';
       errorMessage.style.display = 'none';
 
@@ -1818,9 +1306,7 @@
           },
           body: JSON.stringify({ chat_id: MAX_CHAT_ID, text: text })
         });
-
         if (!response.ok) throw new Error(`MAX API error: ${response.status}`);
-
         successMessage.style.display = 'block';
         contactForm.reset();
         setTimeout(() => { successMessage.style.display = 'none'; }, 6000);
