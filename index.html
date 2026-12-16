@@ -3,223 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ЕвроПласт Благовещенск — Конструктор окон GEALAN, двери и остекление балконов</title>
+<title>Окна и двери на заказ</title>
 <style>
-:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--accent:#0284c7;--max:#2563eb;--max-h:#1d4ed8;--border:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:20px 16px 40px}
-.container{max-width:960px;margin:0 auto}
-.topbar,.section{background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgba(15,23,42,.05);margin-bottom:24px}
-.topbar{padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.logo-area,.top-contacts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo-badge{background:var(--accent);color:#fff;font-weight:800;padding:8px 12px;border-radius:10px;font-size:16px}
-.logo-text strong{display:block;font-size:17px}
-.logo-text span{font-size:13px;color:var(--muted)}
-.phone-link{font-weight:700;color:var(--text);text-decoration:none;font-size:16px}
-.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;padding:34px 24px;border-radius:18px;margin-bottom:24px;text-align:center}
-.hero h1{font-size:25px;line-height:1.25;margin-bottom:10px}
-.hero p{color:#cbd5e1;max-width:640px;margin:0 auto 18px;font-size:15px}
-.hero-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.hero-tag{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:20px;font-size:13px}
-.section{padding:26px 22px}
-.section-title{font-size:21px;margin-bottom:4px}
-.section-sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.builder-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
-.preview-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;position:sticky;top:20px}
-.svg-wrap{width:100%;height:250px;display:flex;align-items:center;justify-content:center;background:#e2e8f0;background-image:radial-gradient(#cbd5e1 1px,transparent 1px);background-size:16px 16px;border-radius:10px;margin-bottom:12px;padding:16px}
-.dim-readout{font-weight:700;font-size:15px;color:var(--accent);margin-bottom:8px}
-.spec-summary{font-size:13px;color:var(--muted);background:#fff;padding:12px;border-radius:8px;border:1px solid var(--border);text-align:left;line-height:1.6}
-.type-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.type-btn,.color-btn,.chk-label{background:#f8fafc;border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text)}
-.type-btn{border-width:2px;padding:10px 6px;font-size:12.5px;font-weight:600;text-align:center}
-.type-btn.active,.color-btn.active{border-color:var(--accent);background:#e0f2fe;color:#0369a1}
-.control-group{margin-bottom:14px}
-.control-label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px}
-.range-inp{width:100%;accent-color:var(--accent);cursor:pointer}
-.field-inp{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;background:#fff;color:var(--text)}
-.color-selector,.checkboxes,.gallery-grid,.order-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gallery-grid{gap:16px}
-.color-btn{border-width:2px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;font-weight:600}
-.swatch{width:20px;height:20px;border-radius:50%;border:1px solid #94a3b8;flex-shrink:0}
-.chk-label{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 10px}
-.photo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#f8fafc}
-.photo-box{height:190px;background:#e2e8f0;overflow:hidden}
-.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-caption{padding:12px 14px}
-.photo-caption strong{display:block;font-size:14.5px;margin-bottom:2px}
-.photo-caption span{font-size:13px;color:var(--muted)}
-.order-row{margin-bottom:12px}
-.btn{display:block;width:100%;text-align:center;padding:13px 18px;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
-.btn-max{background:var(--max);color:#fff}
-.btn-max:hover{background:var(--max-h)}
-.btn-outline{background:#fff;color:var(--text);border:1px solid #cbd5e1;padding:9px 15px;width:auto;font-size:14px}
-.status-msg{display:none;margin-top:10px;padding:10px;background:#dcfce7;color:#166534;border-radius:8px;font-size:13px;text-align:center}
-.footer{text-align:center;font-size:13px;color:var(--muted);line-height:1.6}
-@media(max-width:760px){.builder-grid,.gallery-grid,.order-row,.checkboxes,.color-selector{grid-template-columns:1fr}.preview-box{position:static}}
+body{font-family:sans-serif;background:#f4f6f8;color:#1e293b;margin:0;padding:20px}
+.box{max-width:860px;margin:auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.col{flex:1;min-width:260px}
+.canvas{height:220px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:10px}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+button,select,input{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px}
+button.act{background:#0284c7;color:#fff;border-color:#0284c7}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.gal img{width:100%;height:160px;object-fit:cover;border-radius:8px}
 </style>
 </head>
 <body>
-<div class="container">
-<header class="topbar">
-<div class="logo-area"><div class="logo-badge">ЕП</div><div class="logo-text"><strong>ЕвроПласт</strong><span>г. Благовещенск, Новотроицкое шоссе, 29/4</span></div></div>
-<div class="top-contacts"><a href="tel:+79248410597" class="phone-link">8 (924) 841-05-97</a><a href="#builder" class="btn btn-outline">Собрать окно</a></div>
-</header>
-<section class="hero">
-<h1>Пластиковые окна GEALAN, входные двери и остекление балконов</h1>
-<p>Соберите конструкцию по своим размерам в онлайн-конструкторе и отправьте расчёт менеджеру в один клик.</p>
-<div class="hero-tags"><span class="hero-tag">Профили GEALAN 60, 72 и 82 мм</span><span class="hero-tag">Ламинация под дерево и антрацит</span><span class="hero-tag">Раздвижные системы СИАЛ</span></div>
-</section>
-<section class="section" id="builder">
-<h2 class="section-title">Онлайн-конструктор окон и дверей</h2>
-<p class="section-sub">Выберите тип конструкции, профиль, цвет и размеры</p>
-<div class="builder-grid">
-<div class="preview-box">
-<div class="svg-wrap" id="svgPreview"></div>
-<div class="dim-readout" id="dimReadout">1300 × 1400 мм</div>
-<div class="spec-summary" id="specSummary"></div>
+<div class="box">
+<h2>Онлайн-расчёт конструкций</h2>
+<p>Благовещенск, Новотроицкое шоссе, 29/4 • Тел: 8 (924) 841-05-97</p>
+<div class="row">
+<div class="col">
+<div class="canvas" id="view"></div>
+<div id="info"></div>
 </div>
-<div>
-<div class="type-selector">
-<button type="button" class="type-btn" data-type="win1">1-створчатое</button>
-<button type="button" class="type-btn active" data-type="win2">2-створчатое</button>
-<button type="button" class="type-btn" data-type="win3">3-створчатое</button>
-<button type="button" class="type-btn" data-type="balcony">Балконный блок</button>
-<button type="button" class="type-btn" data-type="door">Входная дверь</button>
-<button type="button" class="type-btn" data-type="provedal">Балкон СИАЛ</button>
+<div class="col">
+<div class="btns" id="types">
+<button data-t="1" class="act">1 створка</button>
+<button data-t="2">2 створки</button>
+<button data-t="3">3 створки</button>
 </div>
-<div class="control-group"><div class="control-label"><span>Ширина конструкции</span><span id="widthVal">1300 мм</span></div><input type="range" class="range-inp" id="widthRange" min="500" max="3200" step="50" value="1300"></div>
-<div class="control-group"><div class="control-label"><span>Высота конструкции</span><span id="heightVal">1400 мм</span></div><input type="range" class="range-inp" id="heightRange" min="500" max="2400" step="50" value="1400"></div>
-<div class="control-group"><div class="control-label"><span>Открывание створок</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px" id="sashControls"></div></div>
-<div class="control-group"><div class="control-label"><span>Профильная система</span></div>
-<select class="field-inp" id="profileSelect">
-<option value="GEALAN 60 (3 камеры, 60 мм)">GEALAN 60 (3 камеры, 60 мм)</option>
-<option value="GEALAN 72 (5 камер, 72 мм)" selected>GEALAN 72 (5 камер, 72 мм — тёплый)</option>
-<option value="GEALAN 82 (6 камер, 82 мм)">GEALAN 82 (6 камер, 82 мм — премиум)</option>
-<option value="Алюминий СИАЛ (раздвижной)">Алюминий СИАЛ (раздвижной балкон)</option>
+<div id="sashes" style="display:flex;gap:6px;margin-bottom:12px"></div>
+<label>Ширина: <span id="wv">1300</span> мм</label>
+<input type="range" id="wr" min="500" max="3000" step="50" value="1300" style="width:100%"><br><br>
+<label>Высота: <span id="hv">1400</span> мм</label>
+<input type="range" id="hr" min="500" max="2400" step="50" value="1400" style="width:100%"><br><br>
+<select id="prof" style="width:100%">
+<option>Профиль 60 мм (3 камеры)</option>
+<option selected>Профиль 72 мм (5 камер)</option>
+<option>Профиль 82 мм (6 камер)</option>
 </select>
 </div>
-<div class="control-group"><div class="control-label"><span>Цвет профиля (ламинация)</span></div>
-<div class="color-selector">
-<button type="button" class="color-btn active" data-color="#ffffff" data-name="Белый классический"><span class="swatch" style="background:#ffffff"></span>Белый</button>
-<button type="button" class="color-btn" data-color="#8b5a2b" data-name="Золотой дуб"><span class="swatch" style="background:#8b5a2b"></span>Золотой дуб</button>
-<button type="button" class="color-btn" data-color="#4a3525" data-name="Тёмный дуб"><span class="swatch" style="background:#4a3525"></span>Тёмный дуб</button>
-<button type="button" class="color-btn" data-color="#334155" data-name="Антрацит серый"><span class="swatch" style="background:#334155"></span>Антрацит</button>
 </div>
+<div class="gal">
+<img src="photo1.jpg.jfif" alt="Пример 1">
+<img src="photo2.jpg.jfif" alt="Пример 2">
+<img src="photo3.jpg.jfif" alt="Пример 3">
+<img src="photo4.jpg.jfif" alt="Пример 4">
 </div>
-<div class="control-group"><div class="control-label"><span>Комплектация</span></div>
-<div class="checkboxes">
-<label class="chk-label"><input type="checkbox" id="optSill" checked> Подоконник</label>
-<label class="chk-label"><input type="checkbox" id="optEbb" checked> Водоотлив</label>
-<label class="chk-label"><input type="checkbox" id="optSlopes"> Откосы</label>
-<label class="chk-label"><input type="checkbox" id="optNet"> Москитная сетка</label>
-<label class="chk-label"><input type="checkbox" id="optMount" checked> Монтаж под ключ</label>
-</div>
-</div>
-<div class="control-group" style="margin-top:20px">
-<div class="order-row"><input type="text" class="field-inp" id="clientName" placeholder="Ваше имя"><input type="tel" class="field-inp" id="clientPhone" placeholder="+7 (___) ___-__-__"></div>
-<button type="button" class="btn btn-max" id="sendMaxBtn">Отправить расчёт в Max</button>
-<div class="status-msg" id="statusMsg">Заявка скопирована! Открываем мессенджер Max...</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<h2 class="section-title">Наши профили и примеры работ</h2>
-<p class="section-sub">Изготавливаем по индивидуальным замерам в Благовещенске и Амурской области</p>
-<div class="gallery-grid">
-<div class="photo-card"><div class="photo-box"><img src="photo1.jpg.jfif" alt="Окна GEALAN 1"></div><div class="photo-caption"><strong>Тёплые окна GEALAN 72 и 82</strong><span>Надёжная защита от морозов в Амурской области</span></div></div>
-<div class="photo-card"><div class="photo-box"><img src="photo2.jpg.jfif" alt="Окна GEALAN 2"></div><div class="photo-caption"><strong>Ламинация под дерево и антрацит</strong><span>Для коттеджей и современных интерьеров</span></div></div>
-<div class="photo-card"><div class="photo-box"><img src="photo3.jpg.jfif" alt="Балконы СИАЛ"></div><div class="photo-caption"><strong>Раздвижные балконы СИАЛ</strong><span>Лёгкий алюминиевый профиль с экономией места</span></div></div>
-<div class="photo-card"><div class="photo-box"><img src="photo4.jpg.jfif" alt="Входные двери ПВХ"></div><div class="photo-caption"><strong>Входные двери GEALAN 74 мм</strong><span>Усиленное армирование и надёжная фурнитура</span></div></div>
-</div>
-</section>
-<footer class="footer">© 2026 ЕвроПласт — Амурская область, г. Благовещенск, ул. Новотроицкое шоссе, 29/4<br>Телефон: <a href="tel:+79248410597" style="color:var(--accent);text-decoration:none;font-weight:600">8 (924) 841-05-97</a></footer>
 </div>
 <script>
-const state={type:'win2',typeName:'2-створчатое окно',width:1300,height:1400,color:'#ffffff',colorName:'Белый классический',sashes:new Array('fix','tilt')};
-const typeNames={win1:'1-створчатое окно',win2:'2-створчатое окно',win3:'3-створчатое окно',balcony:'Балконный блок',door:'Входная дверь ПВХ',provedal:'Раздвижной балкон СИАЛ'};
-const sashNames={fix:'Глухая',turn:'Поворотная',tilt:'Поворотно-откидная',slide:'Раздвижная'};
-const wR=document.getElementById('widthRange'),hR=document.getElementById('heightRange'),pS=document.getElementById('profileSelect');
-function getSashName(k){return Reflect.get(sashNames,k)||k;}
-function syncSashControls(){
-const box=document.getElementById('sashControls');box.innerHTML='';
-state.sashes.forEach((val,idx)=>{
-const sel=document.createElement('select');sel.className='field-inp';sel.style.padding='8px';sel.style.fontSize='13px';
-const opts=state.type==='provedal'?new Array('slide','fix'):new Array('fix','turn','tilt');
-opts.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=(idx+1)+'-я: '+getSashName(o);if(o===val)op.selected=true;sel.appendChild(op);});
-sel.addEventListener('change',e=>{state.sashes.splice(idx,1,e.target.value);updateUI();});
-box.appendChild(sel);
+let count=1,modes=new Array('tilt');
+const names={fix:'Глухая',turn:'Поворотная',tilt:'Поворотно-откидная'};
+function buildSashes(){
+const box=document.getElementById('sashes');box.innerHTML='';
+for(let i=0;i<count;i++){
+const s=document.createElement('select');
+for(const k in names){const o=document.createElement('option');o.value=k;o.text=Reflect.get(names,k);if(modes.at(i)===k)o.selected=true;s.add(o);}
+s.onchange=e=>{modes.splice(i,1,e.target.value);draw();};
+box.add(s);
+}}
+function draw(){
+const w=document.getElementById('wr').value,h=document.getElementById('hr').value;
+document.getElementById('wv').textContent=w;document.getElementById('hv').textContent=h;
+const sw=180/count;let svg='<svg width="190" height="170" viewBox="0 0 190 170"><rect x="2" y="2" width="186" height="166" fill="#fff" stroke="#334155" stroke-width="3"/>';
+for(let i=0;i<count;i++){
+const x=5+i*sw,m=modes.at(i);
+svg+='<rect x="'+x+'" y="5" width="'+(sw-2)+'" height="160" fill="#bae6fd" stroke="#64748b"/>';
+if(m!=='fix'){
+svg+='<rect x="'+(x+3)+'" y="8" width="'+(sw-8)+'" height="154" fill="none" stroke="#0284c7" stroke-width="2"/>';
+svg+='<line x1="'+(x+sw-5)+'" y1="8" x2="'+(x+3)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
+svg+='<line x1="'+(x+sw-5)+'" y1="162" x2="'+(x+3)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
+if(m==='tilt'){
+svg+='<line x1="'+(x+3)+'" y1="162" x2="'+(x+sw/2)+'" y2="8" stroke="#0284c7" stroke-dasharray="3,3"/>';
+svg+='<line x1="'+(x+sw-5)+'" y1="162" x2="'+(x+sw/2)+'" y2="8" stroke="#0284c7" stroke-dasharray="3,3"/>';
+}
+svg+='<rect x="'+(x+5)+'" y="78" width="3" height="14" fill="#334155"/>';
+}}
+svg+='</svg>';
+document.getElementById('view').innerHTML=svg;
+document.getElementById('info').innerHTML='<b>Размер:</b> '+w+'×'+h+' мм<br><b>Система:</b> '+document.getElementById('prof').value;
+}
+document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#types button').forEach(x=>x.classList.remove('act'));b.classList.add('act');
+count=Number(b.dataset.t);modes=new Array(count).fill('fix');modes.splice(count-1,1,'tilt');
+buildSashes();draw();
 });
-}
-function drawPane(x,y,pw,ph,mode,frameColor,isDoor){
-let s='<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+ph+'" fill="#bae6fd" stroke="#64748b" stroke-width="2"/>';
-if(mode==='fix')return s;
-const pad=5,sx=x+pad,sy=y+pad,sw=pw-pad*2,sh=ph-pad*2;
-s+='<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="none" stroke="'+frameColor+'" stroke-width="4"/>';
-s+='<rect x="'+(sx-2)+'" y="'+(sy-2)+'" width="'+(sw+4)+'" height="'+(sh+4)+'" fill="none" stroke="#334155" stroke-width="1.2"/>';
-if(mode==='slide'){
-const cy=y+ph/2;
-s+='<line x1="'+(x+12)+'" y1="'+cy+'" x2="'+(x+pw-12)+'" y2="'+cy+'" stroke="#0369a1" stroke-width="2"/>';
-s+='<polyline points="'+(x+pw-18)+','+(cy-5)+' '+(x+pw-12)+','+cy+' '+(x+pw-18)+','+(cy+5)+'" fill="none" stroke="#0369a1" stroke-width="2"/>';
-return s;
-}
-const midY=sy+sh/2;
-s+='<polyline points="'+(sx+sw)+','+sy+' '+sx+','+midY+' '+(sx+sw)+','+(sy+sh)+'" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>';
-if(mode==='tilt')s+='<polyline points="'+sx+','+(sy+sh)+' '+(sx+sw/2)+','+sy+' '+(sx+sw)+','+(sy+sh)+'" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>';
-s+='<rect x="'+(sx+2)+'" y="'+(midY-8)+'" width="3.5" height="16" rx="1.5" fill="#334155"/>';
-if(isDoor)s+='<line x1="'+x+'" y1="'+(y+ph*0.62)+'" x2="'+(x+pw)+'" y2="'+(y+ph*0.62)+'" stroke="'+frameColor+'" stroke-width="5"/>';
-return s;
-}
-function renderSVG(){
-const w=210,h=190,f=state.color;let inn='';
-const s0=state.sashes.at(0),s1=state.sashes.at(1),s2=state.sashes.at(2);
-if(state.type==='win1')inn=drawPane(10,10,w-20,h-20,s0,f,false);
-else if(state.type==='door')inn=drawPane(55,10,100,h-20,s0,f,true);
-else if(state.type==='win2'){const m=(w-24)/2;inn=drawPane(10,10,m,h-20,s0,f,false)+drawPane(14+m,10,m,h-20,s1,f,false);}
-else if(state.type==='balcony'){const ww=105,dw=72;inn=drawPane(10,10,ww,125,s0,f,false)+drawPane(14+ww,10,dw,h-20,s1,f,true);}
-else{const t=(w-28)/3;inn=drawPane(10,10,t,h-20,s0,f,false)+drawPane(14+t,10,t,h-20,s1,f,false)+drawPane(18+t*2,10,t,h-20,s2,f,false);}
-const frameX=state.type==='door'?47:2,frameW=state.type==='door'?116:w-4;
-document.getElementById('svgPreview').innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="'+frameX+'" y="2" width="'+frameW+'" height="'+(h-4)+'" rx="4" fill="'+f+'" stroke="#334155" stroke-width="3"/>'+inn+'</svg>';
-}
-function updateUI(){
-document.getElementById('widthVal').textContent=state.width+' мм';
-document.getElementById('heightVal').textContent=state.height+' мм';
-document.getElementById('dimReadout').textContent=state.width+' × '+state.height+' мм';
-const opts=new Array();
-if(document.getElementById('optSill').checked)opts.push('подоконник');
-if(document.getElementById('optEbb').checked)opts.push('водоотлив');
-if(document.getElementById('optSlopes').checked)opts.push('откосы');
-if(document.getElementById('optNet').checked)opts.push('москитная сетка');
-if(document.getElementById('optMount').checked)opts.push('монтаж');
-const sashDesc=state.sashes.map((s,i)=>(i+1)+'-я: '+getSashName(s).toLowerCase()).join(', ');
-document.getElementById('specSummary').innerHTML='<b>Конструкция:</b> '+state.typeName+' ('+sashDesc+')<br><b>Профиль:</b> '+pS.value+'<br><b>Цвет:</b> '+state.colorName+'<br><b>Опции:</b> '+(opts.length?opts.join(', '):'без доп. опций');
-renderSVG();
-}
-document.querySelectorAll('.type-btn').forEach(b=>b.addEventListener('click',()=>{
-document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-state.type=b.dataset.type;state.typeName=Reflect.get(typeNames,state.type);
-if(state.type==='win1')state.sashes=new Array('tilt');
-else if(state.type==='door')state.sashes=new Array('turn');
-else if(state.type==='win2')state.sashes=new Array('fix','tilt');
-else if(state.type==='balcony')state.sashes=new Array('fix','turn');
-else if(state.type==='provedal')state.sashes=new Array('slide','slide','slide');
-else state.sashes=new Array('fix','tilt','fix');
-syncSashControls();updateUI();
-}));
-document.querySelectorAll('.color-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.color=b.dataset.color;state.colorName=b.dataset.name;updateUI();}));
-wR.addEventListener('input',e=>{state.width=e.target.value;updateUI();});
-hR.addEventListener('input',e=>{state.height=e.target.value;updateUI();});
-pS.addEventListener('change',updateUI);
-document.querySelectorAll('.checkboxes input').forEach(c=>c.addEventListener('change',updateUI));
-document.getElementById('sendMaxBtn').addEventListener('click',()=>{
-const n=document.getElementById('clientName').value.trim()||'Не указано',p=document.getElementById('clientPhone').value.trim()||'Не указан';
-const sashDesc=state.sashes.map((s,i)=>(i+1)+'-я: '+getSashName(s)).join(', ');
-const txt='Заявка ЕвроПласт:\nКонструкция: '+state.typeName+'\nСтворки: '+sashDesc+'\nРазмеры: '+state.width+'x'+state.height+' мм\nПрофиль: '+pS.value+'\nЦвет: '+state.colorName+'\nИмя: '+n+'\nТелефон: '+p;
-if(navigator.clipboard)navigator.clipboard.writeText(txt);
-document.getElementById('statusMsg').style.display='block';
-window.open('https://max.ru');
-});
-syncSashControls();updateUI();
+document.getElementById('wr').oninput=draw;document.getElementById('hr').oninput=draw;document.getElementById('prof').onchange=draw;
+buildSashes();draw();
 </script>
 </body>
 </html>
