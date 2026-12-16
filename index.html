@@ -1,205 +1,1424 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ЕвроПласт Благовещенск — Конструктор окон GEALAN, двери и балконы</title>
-<style>
-:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--accent:#0284c7;--max:#2563eb;--border:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:20px 16px}
-.container{max-width:960px;margin:0 auto}
-.topbar,.section{background:var(--card);border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.05);margin-bottom:20px;padding:20px}
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.logo-area,.top-contacts{display:flex;align-items:center;gap:12px}
-.logo-badge{background:var(--accent);color:#fff;font-weight:800;padding:8px 12px;border-radius:10px}
-.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:30px 20px;border-radius:16px;margin-bottom:20px;text-align:center}
-.builder-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
-.preview-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
-.svg-wrap{height:230px;display:flex;align-items:center;justify-content:center;background:#e2e8f0;border-radius:8px;margin-bottom:10px}
-.type-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
-.type-btn,.color-btn,.chk-label{background:#f8fafc;border:1px solid var(--border);border-radius:8px;cursor:pointer;padding:8px;font-size:13px;font-weight:600}
-.type-btn.active,.color-btn.active{border-color:var(--accent);background:#e0f2fe;color:#0369a1}
-.control-group{margin-bottom:12px}
-.control-label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
-.field-inp{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
-.color-selector,.checkboxes,.gallery-grid,.order-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.photo-card{border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.photo-box{height:180px;background:#e2e8f0}
-.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-caption{padding:10px;font-size:13px}
-.btn-max{width:100%;padding:13px;border:none;border-radius:10px;background:var(--max);color:#fff;font-weight:600;font-size:15px;cursor:pointer;margin-top:10px}
-@media(max-width:760px){.builder-grid,.gallery-grid,.order-row{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОкнаПро — продажа и установка окон</title>
+  <style>
+    :root {
+      --dark: #0b1f3a;
+      --dark-2: #14345c;
+      --accent: #ff7a00;
+      --accent-2: #ff9d3c;
+      --light: #f4f8fc;
+      --white: #ffffff;
+      --text: #1c2b3a;
+      --muted: #61758a;
+      --border: #dce7f2;
+      --shadow: 0 18px 45px rgba(11, 31, 58, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fff3e6;
+      color: #c85d00;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 12px 24px rgba(255, 122, 0, 0.25);
+    }
+
+    .btn:hover {
+      background: #e96c00;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    .btn-small {
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 231, 242, 0.8);
+    }
+
+    .header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      position: relative;
+      box-shadow: 0 8px 18px rgba(255, 122, 0, 0.3);
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    .logo-mark::before {
+      width: 14px;
+      height: 2px;
+      left: 10px;
+      top: 16px;
+    }
+
+    .logo-mark::after {
+      width: 2px;
+      height: 14px;
+      left: 16px;
+      top: 10px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav a:not(.btn):hover {
+      color: var(--accent);
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 90px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 122, 0, 0.12), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.5vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .window-illustration {
+      width: min(370px, 82vw);
+      aspect-ratio: 1 / 1.06;
+      background: #fff;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 34px 70px rgba(11, 31, 58, 0.18);
+      position: relative;
+    }
+
+    .window-glass {
+      height: 100%;
+      border-radius: 12px;
+      background: #dcecf8;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .pane {
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e9f8ff 0%, #a7dcff 48%, #d7f0ff 100%);
+    }
+
+    .pane::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.68) 50%, transparent 58%);
+      transform: rotate(8deg);
+    }
+
+    .window-sill {
+      position: absolute;
+      left: -7%;
+      bottom: -18px;
+      width: 114%;
+      height: 22px;
+      border-radius: 7px;
+      background: #f4f7fb;
+      box-shadow: 0 10px 22px rgba(11, 31, 58, 0.13);
+    }
+
+    .floating-card {
+      position: absolute;
+      right: 0;
+      bottom: 36px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      max-width: 230px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fff3e6;
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--dark);
+      font-size: 15px;
+    }
+
+    .floating-card small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* Advantages */
+    .advantages {
+      background: var(--light);
+    }
+
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .advantage-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.2s ease;
+    }
+
+    .advantage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .adv-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #fff3e6;
+      color: var(--accent);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .advantage-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .advantage-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Catalog */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      height: 210px;
+      background:
+        radial-gradient(circle at 70% 25%, rgba(255,255,255,0.9), transparent 22%),
+        linear-gradient(135deg, #dff2ff, #8dcfff);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::before {
+      content: "";
+      width: 150px;
+      height: 130px;
+      border: 10px solid #fff;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e8f8ff, #b9e4ff);
+      box-shadow: 0 16px 30px rgba(11, 31, 58, 0.15);
+    }
+
+    .product-image::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 10px;
+      background: #fff;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 0 1px rgba(11,31,58,0.05);
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-body h3 {
+      font-size: 20px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .product-body p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .price {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .price strong {
+      display: block;
+      font-size: 25px;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    /* Calculator */
+    .calculator {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .calculator .section-head h2 {
+      color: #fff;
+    }
+
+    .calculator .section-head p {
+      color: #b9c9da;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .calc-form,
+    .calc-result {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .calc-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d8e4f0;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 13px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #9fb1c5;
+    }
+
+    .field select option {
+      color: #1c2b3a;
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.16);
+    }
+
+    .checkbox-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d8e4f0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .calc-result {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(255,122,0,0.18), rgba(255,255,255,0.06));
+    }
+
+    .calc-result h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .result-price {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .calc-result p {
+      color: #c8d6e4;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portfolio-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 250px;
+      position: relative;
+      background: linear-gradient(135deg, #d9efff, #8ccfff);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .portfolio-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(11,31,58,0.72) 100%);
+    }
+
+    .portfolio-item::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 120px;
+      border: 9px solid rgba(255,255,255,0.85);
+      border-radius: 7px;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.05));
+      box-shadow: 0 18px 30px rgba(11,31,58,0.16);
+    }
+
+    .portfolio-item:nth-child(2) {
+      background: linear-gradient(135deg, #e8eef6, #95aec8);
+    }
+
+    .portfolio-item:nth-child(3) {
+      background: linear-gradient(135deg, #e3f7ef, #82cdb1);
+    }
+
+    .portfolio-item div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .portfolio-item strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .portfolio-item span {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    /* Reviews */
+    .reviews {
+      background: var(--light);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .stars {
+      color: #ffb000;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff3e6;
+      color: #c85d00;
+      font-weight: 800;
+    }
+
+    .review-author strong {
+      display: block;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .review-author span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .contact-item .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fff3e6;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .contact-form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact-form .field label {
+      color: var(--muted);
+    }
+
+    .contact-form .field input,
+    .contact-form .field select,
+    .contact-form .field textarea {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .contact-form .field input::placeholder,
+    .contact-form .field textarea::placeholder {
+      color: #9aaabd;
+    }
+
+    .contact-form .btn {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .form-note {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .success-message {
+      grid-column: 1 / -1;
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #e9f8ef;
+      color: #1c7a43;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: #b9c9da;
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer .logo {
+      color: #fff;
+    }
+
+    .footer p {
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .cards-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-grid,
+      .portfolio-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .burger {
+        display: block;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: -16px;
+        right: -16px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 20px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        box-shadow: 0 20px 35px rgba(11,31,58,0.12);
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav .btn {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 48px 0 70px;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+      }
+
+      .floating-card {
+        right: 0;
+        bottom: 0;
+        transform: scale(0.92);
+      }
+
+      .cards-4,
+      .product-grid,
+      .portfolio-grid,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-form,
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .checkbox-row,
+      .contact-form .btn,
+      .form-note,
+      .success-message {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<header class="topbar">
-<div class="logo-area"><div class="logo-badge">ЕП</div><div><strong>ЕвроПласт</strong><br><small>Благовещенск, Новотроицкое шоссе, 29/4</small></div></div>
-<div class="top-contacts"><strong>8 (924) 841-05-97</strong></div>
-</header>
-<section class="hero">
-<h1>Окна GEALAN, двери и остекление балконов</h1>
-<p>Соберите конструкцию по вашим размерам и отправьте расчёт менеджеру в один клик.</p>
-</section>
-<section class="section" id="builder">
-<div class="builder-grid">
-<div class="preview-box">
-<div class="svg-wrap" id="svgPreview"></div>
-<div id="dimReadout" style="font-weight:700;color:var(--accent);margin-bottom:6px">1300 × 1400 мм</div>
-<div id="specSummary" style="font-size:13px;text-align:left;background:#fff;padding:10px;border-radius:8px;border:1px solid var(--border)"></div>
-</div><div>
-<div class="type-selector"><button class="type-btn" data-t="1">1 створка</button><button class="type-btn active" data-t="2">2 створки</button><button class="type-btn" data-t="3">3 створки</button></div>
-<div class="control-group"><div class="control-label"><span>Ширина</span><span id="wv">1300 мм</span></div><input type="range" id="wr" min="500" max="3000" step="50" value="1300" style="width:100%"></div>
-<div class="control-group"><div class="control-label"><span>Высота</span><span id="hv">1400 мм</span></div><input type="range" id="hr" min="500" max="2400" step="50" value="1400" style="width:100%"></div>
-<div class="control-group"><div class="control-label"><span>Створки</span></div><div id="sc" style="display:flex;gap:6px"></div></div>
-<button class="btn-max" id="send">Отправить расчёт в Max</button>
-</div></div></secti
- <script>
-var cnt = 2;
-var m1 = 'fix', m2 = 'tilt', m3 = 'fix';
-var names = {fix: 'Глухая', turn: 'Поворотная', tilt: 'Поворотно-откидная'};
-var wr = document.getElementById('wr'), hr = document.getElementById('hr');
 
-function getName(k) {
-  if (k === 'turn') return 'Поворотная';
-  if (k === 'tilt') return 'Поворотно-откидная';
-  return 'Глухая';
-}
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark"></span>
+        Окна<span>Про</span>
+      </a>
 
-function makeSelect(num, cur, onChg) {
-  var sel = document.createElement('select');
-  sel.className = 'field-inp';
-  var keys = ['fix', 'turn', 'tilt'];
-  for (var j = 0; j < 3; j++) {
-    var op = document.createElement('option');
-    op.value = keys[j];
-    op.text = num + '-я: ' + getName(keys[j]);
-    if (keys[j] === cur) op.selected = true;
-    sel.add(op);
-  }
-  sel.onchange = function(e) { onChg(e.target.value); draw(); };
-  return sel;
-}
+      <nav class="nav" id="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+        <a href="#contact" class="btn btn-small">Замер бесплатно</a>
+      </nav>
 
-function build() {
-  var box = document.getElementById('sc');
-  box.innerHTML = '';
-  box.appendChild(makeSelect(1, m1, function(v) { m1 = v; }));
-  if (cnt >= 2) box.appendChild(makeSelect(2, m2, function(v) { m2 = v; }));
-  if (cnt >= 3) box.appendChild(makeSelect(3, m3, function(v) { m3 = v; }));
-}
+      <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
 
-function draw() {
-  var w = wr.value, h = hr.value;
-  document.getElementById('wv').textContent = w + ' мм';
-  document.getElementById('hv').textContent = h + ' мм';
-  document.getElementById('dimReadout').textContent = w + ' × ' + h + ' мм';
-  var sw = 180 / cnt;
-  var modes = [m1, m2, m3];
-  var svg = '<svg width="190" height="170" viewBox="0 0 190 170"><rect x="2" y="2" width="186" height="166" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>';
-  for (var i = 0; i < cnt; i++) {
-    var x = 5 + i * sw, m = modes[i];
-    svg += '<rect x="' + x + '" y="5" width="' + (sw - 2) + '" height="160" fill="#bae6fd" stroke="#64748b" stroke-width="1.5"/>';
-    if (m !== 'fix') {
-      svg += '<rect x="' + (x + 4) + '" y="9" width="' + (sw - 10) + '" height="152" fill="none" stroke="#0284c7" stroke-width="2"/>';
-      svg += '<line x1="' + (x + sw - 6) + '" y1="9" x2="' + (x + 4) + '" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
-      svg += '<line x1="' + (x + sw - 6) + '" y1="161" x2="' + (x + 4) + '" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
-      if (m === 'tilt') {
-        svg += '<line x1="' + (x + 4) + '" y1="161" x2="' + (x + sw / 2) + '" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
-        svg += '<line x1="' + (x + sw - 6) + '" y1="161" x2="' + (x + sw / 2) + '" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
-      }
-      svg += '<rect x="' + (x + 6) + '" y="78" width="3.5" height="14" rx="1" fill="#334155"/>';
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Производство и монтаж с 2012 года</div>
+          <h1>Окна, которые делают дом <span>теплее</span></h1>
+          <p>
+            Изготавливаем и устанавливаем пластиковые окна, балконы и лоджии.
+            Бесплатный замер, честные цены и гарантия до 10 лет.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#calculator" class="btn">Рассчитать стоимость</a>
+            <a href="#catalog" class="btn btn-outline">Смотреть каталог</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>12+</strong>
+              <span>лет на рынке</span>
+            </div>
+            <div class="stat">
+              <strong>4 800+</strong>
+              <span>установленных окон</span>
+            </div>
+            <div class="stat">
+              <strong>10 лет</strong>
+              <span>гарантия</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="window-illustration">
+            <div class="window-glass">
+              <div class="pane"></div>
+              <div class="pane"></div>
+              <div class="pane"></div>
+              <div class="pane"></div>
+            </div>
+            <div class="window-sill"></div>
+          </div>
+
+          <div class="floating-card">
+            <div class="icon">🔥</div>
+            <div>
+              <strong>−30% на монтаж</strong>
+              <small>до конца месяца</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section class="section advantages" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Почему мы</div>
+          <h2>Делаем всё под ключ</h2>
+          <p>От замера и производства до установки и уборки после монтажа.</p>
+        </div>
+
+        <div class="cards-4">
+          <article class="advantage-card">
+            <div class="adv-icon">📏</div>
+            <h3>Бесплатный замер</h3>
+            <p>Выезд специалиста в удобное время. Точный расчёт без навязывания.</p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="adv-icon">🏭</div>
+            <h3>Своё производство</h3>
+            <p>Изготавливаем окна на современном оборудовании за 3–5 дней.</p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="adv-icon">🛠️</div>
+            <h3>Монтаж по ГОСТ</h3>
+            <p>Аккуратная установка с герметизацией и уборкой помещения.</p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="adv-icon">🛡️</div>
+            <h3>Гарантия 10 лет</h3>
+            <p>Отвечаем за профиль, фурнитуру и качество монтажа.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Каталог</div>
+          <h2>Популярные решения</h2>
+          <p>Подберём окна под ваш дом, квартиру или офис.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image"></div>
+            <div class="product-body">
+              <h3>Окна ПВХ</h3>
+              <p>Теплые и тихие окна с многокамерным профилем и энергосберегающим стеклопакетом.</p>
+              <div class="price">
+                от
+                <strong>8 900 ₽/м²</strong>
+              </div>
+              <a href="#calculator" class="btn btn-small">Рассчитать</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image"></div>
+            <div class="product-body">
+              <h3>Алюминиевые окна</h3>
+              <p>Прочные конструкции для офисов, магазинов и современных фасадов.</p>
+              <div class="price">
+                от
+                <strong>11 500 ₽/м²</strong>
+              </div>
+              <a href="#calculator" class="btn btn-small">Рассчитать</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image"></div>
+            <div class="product-body">
+              <h3>Балконы и лоджии</h3>
+              <p>Остекление и отделка балконов под ключ с утеплением и выносом.</p>
+              <div class="price">
+                от
+                <strong>24 000 ₽</strong>
+              </div>
+              <a href="#calculator" class="btn btn-small">Рассчитать</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section calculator" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Калькулятор</div>
+          <h2>Рассчитайте стоимость окна</h2>
+          <p>Предварительный расчёт займёт меньше минуты. Точная цена — после бесплатного замера.</p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-form" id="calcForm">
+            <div class="field">
+              <label for="windowType">Тип окна</label>
+              <select id="windowType">
+                <option value="6500">ПВХ 1-камерный — 6 500 ₽/м²</option>
+                <option value="8500" selected>ПВХ 2-камерный — 8 500 ₽/м²</option>
+                <option value="11000">ПВХ 3-камерный — 11 000 ₽/м²</option>
+                <option value="11500">Алюминиевый — 11 500 ₽/м²</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="glassType">Стеклопакет</label>
+              <select id="glassType">
+                <option value="0">Стандартный</option>
+                <option value="1500">Энергосберегающий +1 500 ₽/м²</option>
+                <option value="2500">Мультифункциональный +2 500 ₽/м²</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="width">Ширина, м</label>
+              <input id="width" type="number" min="0.5" max="6" step="0.1" value="1.4" />
+            </div>
+
+            <div class="field">
+              <label for="height">Высота, м</label>
+              <input id="height" type="number" min="0.5" max="4" step="0.1" value="1.4" />
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="install" checked />
+              Добавить монтаж — 3 500 ₽
+            </label>
+          </form>
+
+          <div class="calc-result">
+            <div>
+              <h3>Предварительная стоимость</h3>
+              <div class="result-price" id="resultPrice">0 ₽</div>
+              <p id="resultDetails">Укажите параметры окна</p>
+            </div>
+            <a href="#contact" class="btn">Получить точный расчёт</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Наши работы</div>
+          <h2>Недавние проекты</h2>
+          <p>Более 4 800 установленных окон в квартирах, домах и коммерческих объектах.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <div>
+              <strong>Квартира в ЖК «Северный»</strong>
+              <span>Остекление 5 окон, 2-камерный стеклопакет</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <div>
+              <strong>Частный дом</strong>
+              <span>Панорамные окна и входная группа</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <div>
+              <strong>Лоджия под ключ</strong>
+              <span>Утепление, остекление и отделка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Отзывы</div>
+          <h2>Что говорят клиенты</h2>
+          <p>Средняя оценка — 4.9 из 5 по отзывам наших покупателей.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Замерили быстро, установили аккуратно. Окна действительно тихие и тёплые. Рекомендую.</p>
+            <div class="review-author">
+              <div class="avatar">А</div>
+              <div>
+                <strong>Анна</strong>
+                <span>Москва</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Заказывали остекление балкона. Всё сделали в срок, после монтажа убрали мусор.</p>
+            <div class="review-author">
+              <div class="avatar">И</div>
+              <div>
+                <strong>Игорь</strong>
+                <span>Химки</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Цена оказалась ниже, чем у конкурентов. Менеджер помог выбрать стеклопакет.</p>
+            <div class="review-author">
+              <div class="avatar">М</div>
+              <div>
+                <strong>Мария</strong>
+                <span>Красногорск</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Контакты</div>
+          <h2>Запишитесь на бесплатный замер</h2>
+          <p>Оставьте заявку — перезвоним в течение 15 минут и согласуем удобное время.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon">📞</div>
+              <span>+7 (999) 123-45-67</span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">✉️</div>
+              <span>info@oknapro.ru</span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">📍</div>
+              <span>Москва, ул. Примерная, 10</span>
+            </div>
+            <div class="contact-item">
+              <div class="icon">🕒</div>
+              <span>Ежедневно 9:00–20:00</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input id="name" type="text" placeholder="Иван" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+          </div>
+
+          <div class="field full">
+            <label for="service">Что вас интересует?</label>
+            <select id="service">
+              <option>Окна ПВХ</option>
+              <option>Алюминиевые окна</option>
+              <option>Остекление балкона</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="message">Комментарий</label>
+            <textarea id="message" rows="4" placeholder="Например: нужно 3 окна в квартире"></textarea>
+          </div>
+
+          <button class="btn" type="submit">Отправить заявку</button>
+          <div class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</div>
+          <div class="success-message" id="successMessage">
+            Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark"></span>
+        Окна<span>Про</span>
+      </a>
+      <p>© 2025 ОкнаПро. Продажа и установка окон под ключ.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      burger.textContent = nav.classList.contains('open') ? '✕' : '☰';
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        burger.textContent = '☰';
+      });
+    });
+
+    // Калькулятор
+    const windowType = document.getElementById('windowType');
+    const glassType = document.getElementById('glassType');
+    const widthInput = document.getElementById('width');
+    const heightInput = document.getElementById('height');
+    const installCheckbox = document.getElementById('install');
+    const resultPrice = document.getElementById('resultPrice');
+    const resultDetails = document.getElementById('resultDetails');
+
+    const formatPrice = (value) => {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₽';
+    };
+
+    function calculate() {
+      const baseRate = Number(windowType.value);
+      const glassExtra = Number(glassType.value);
+      const width = Number(widthInput.value) || 0;
+      const height = Number(heightInput.value) || 0;
+
+      const area = width * height;
+      const install = installCheckbox.checked ? 3500 : 0;
+      const total = area * (baseRate + glassExtra) + install;
+
+      resultPrice.textContent = formatPrice(total);
+      resultDetails.textContent =
+        `Площадь: ${area.toFixed(2)} м² · Стеклопакет: ${formatPrice(glassExtra)}/м² · Монтаж: ${install ? 'включён' : 'не включён'}`;
     }
-  }
-  svg += '</svg>';
-  document.getElementById('svgPreview').innerHTML = svg;
-  var desc = '1-я: ' + getName(m1).toLowerCase();
-  if (cnt >= 2) desc += ', 2-я: ' + getName(m2).toLowerCase();
-  if (cnt >= 3) desc += ', 3-я: ' + getName(m3).toLowerCase();
-  document.getElementById('specSummary').innerHTML = '<b>Конструкция:</b> ' + cnt + '-створчатое окно<br><b>Створки:</b> ' + desc + '<br><b>Размер:</b> ' + w + ' × ' + h + ' мм';
-}
 
-var btns = document.querySelectorAll('.type-btn');
-for (var k = 0; k < btns.length; k++) {
-  btns[k].onclick = function() {
-    for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
-    this.classList.add('active');
-    cnt = Number(this.getAttribute('data-t'));
-    m1 = (cnt === 1) ? 'tilt' : 'fix';
-    m2 = 'tilt';
-    m3 = 'fix';
-    build();
-    draw();
-  };
-}
+    [windowType, glassType, widthInput, heightInput, installCheckbox].forEach((el) => {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
 
-wr.oninput = draw;
-hr.oninput = draw;
-document.getElementById('send').onclick = function() {
-  var txt = 'Заявка ЕвроПласт:\nОкно: ' + cnt + '-створчатое\nРазмеры: ' + wr.value + 'x' + hr.value + ' мм';
-  if (navigator.clipboard) navigator.clipboard.writeText(txt);
-  window.open('https://max.ru', '_blank');
-};
+    calculate();
 
-build();
-draw();
-</script>
+    // Форма заявки
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !phone) {
+        alert('Пожалуйста, укажите имя и телефон.');
+        return;
+      }
+
+      successMessage.style.display = 'block';
+      contactForm.reset();
+
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 5000);
+    });
+  </script>
 </body>
 </html>
-             
-</div><script>
-let cnt=2,ms=new Array('fix','tilt');
-const nm={fix:'Глухая',turn:'Поворотная',tilt:'Поворотно-откидная'};
-const wr=document.getElementById('wr'),hr=document.getElementById('hr');
-function build(){
-const box=document.getElementById('sc');box.innerHTML='';
-for(let i=0;i<cnt;i++){
-const s=document.createElement('select');s.className='field-inp';
-for(const k in nm){const o=document.createElement('option');o.value=k;o.text=(i+1)+'-я: '+Reflect.get(nm,k);if(ms.at(i)===k)o.selected=true;s.add(o);}
-s.onchange=e=>{ms.splice(i,1,e.target.value);draw();};
-box.add(s);
-}}
-function draw(){
-const w=wr.value,h=hr.value;
-document.getElementById('wv').textContent=w+' мм';
-document.getElementById('hv').textContent=h+' мм';
-document.getElementById('dimReadout').textContent=w+' × '+h+' мм';
-const sw=180/cnt;
-let svg='<svg width="190" height="170" viewBox="0 0 190 170"><rect x="2" y="2" width="186" height="166" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>';
-for(let i=0;i<cnt;i++){
-const x=5+i*sw,m=ms.at(i);
-svg+='<rect x="'+x+'" y="5" width="'+(sw-2)+'" height="160" fill="#bae6fd" stroke="#64748b" stroke-width="1.5"/>';
-if(m!=='fix'){
-svg+='<rect x="'+(x+4)+'" y="9" width="'+(sw-10)+'" height="152" fill="none" stroke="#0284c7" stroke-width="2"/>';
-svg+='<line x1="'+(x+sw-6)+'" y1="9" x2="'+(x+4)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
-svg+='<line x1="'+(x+sw-6)+'" y1="161" x2="'+(x+4)+'" y2="85" stroke="#0284c7" stroke-dasharray="3,3"/>';
-if(m==='tilt'){
-svg+='<line x1="'+(x+4)+'" y1="161" x2="'+(x+sw/2)+'" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
-svg+='<line x1="'+(x+sw-6)+'" y1="161" x2="'+(x+sw/2)+'" y2="9" stroke="#0284c7" stroke-dasharray="3,3"/>';
-}
-svg+='<rect x="'+(x+6)+'" y="78" width="3.5" height="14" rx="1" fill="#334155"/>';
-}}
-svg+='</svg>';
-document.getElementById('svgPreview').innerHTML=svg;
-const desc=ms.map((v,i)=>(i+1)+'-я: '+Reflect.get(nm,v).toLowerCase()).join(', ');
-document.getElementById('specSummary').innerHTML='<b>Конструкция:</b> '+cnt+'-створчатое окно<br><b>Створки:</b> '+desc+'<br><b>Размер:</b> '+w+' × '+h+' мм';
-}
-document.querySelectorAll('.type-btn').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-cnt=Number(b.dataset.t);ms=new Array(cnt).fill('fix');ms.splice(cnt-1,1,'tilt');
-build();draw();
-});
-wr.oninput=draw;hr.oninput=draw;
-document.getElementById('send').onclick=()=>{
-const desc=ms.map((v,i)=>(i+1)+'-я: '+Reflect.get(nm,v)).join(', ');
-const txt='Заявка ЕвроПласт:\nОкно: '+cnt+'-створчатое ('+desc+')\nРазмеры: '+wr.value+'×'+hr.value+' мм';
-if(navigator.clipboard)navigator.clipboard.writeText(txt);
-window.open('https://max.ru');
-};
-build();draw();
-</script>
-</body>
-</html>
-
-
